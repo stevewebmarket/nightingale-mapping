@@ -62,6 +62,9 @@ def main():
     model = SoundGPT(context=cfg["context"], dim=cfg["dim"], layers=cfg["layers"],
                      heads=cfg["heads"]).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=0.01)
+    # Short linear warm-up: without it one GPU run went to NaN at the start.
+    warmup = 300
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / warmup))
     params = sum(p.numel() for p in model.parameters())
     print(f"device={device} preset={args.preset} params={params/1e6:.2f}M "
           f"train={len(train)/8000:.0f}s val={len(val)/8000:.0f}s")
@@ -72,9 +75,13 @@ def main():
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device == "cuda"):
             _, loss = model(*batches(train, cfg["context"], cfg["batch"], device))
         opt.zero_grad(set_to_none=True)
+        if not torch.isfinite(loss):
+            print(f"step {step}: non-finite loss, skipped", flush=True)
+            continue
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
+        sched.step()
         if step % args.eval_every == 0 or step == args.steps:
             v = evaluate(model, val, cfg, device)
             log.append({"step": step, "train_bits": bits_per_sample(loss.item()),
