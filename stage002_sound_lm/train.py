@@ -40,7 +40,8 @@ def batches(data, context, batch, device):
 @torch.no_grad()
 def evaluate(model, data, cfg, device, n=20):
     model.eval()
-    losses = [model(*batches(data, cfg["context"], cfg["batch"], device))[1].item() for _ in range(n)]
+    with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device == "cuda"):
+        losses = [model(*batches(data, cfg["context"], cfg["batch"], device))[1].item() for _ in range(n)]
     model.train()
     return bits_per_sample(float(np.mean(losses)))
 
@@ -68,7 +69,8 @@ def main():
     log = []
     t0 = time.time()
     for step in range(1, args.steps + 1):
-        _, loss = model(*batches(train, cfg["context"], cfg["batch"], device))
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device == "cuda"):
+            _, loss = model(*batches(train, cfg["context"], cfg["batch"], device))
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -78,12 +80,15 @@ def main():
             log.append({"step": step, "train_bits": bits_per_sample(loss.item()),
                         "val_bits": v, "seconds": round(time.time() - t0)})
             print(f"step {step}: train {log[-1]['train_bits']:.3f} | "
-                  f"held-out {v:.3f} bits/sample (8.000 = knows nothing)")
+                  f"held-out {v:.3f} bits/sample (8.000 = knows nothing)", flush=True)
+            save(model, cfg, args.preset, params, log)  # saved every eval, so a stopped GPU loses little
 
+
+def save(model, cfg, preset, params, log):
     os.makedirs(os.path.join(HERE, "runs"), exist_ok=True)
-    torch.save({"cfg": cfg, "state": model.state_dict()}, os.path.join(HERE, "runs", f"{args.preset}.pt"))
-    with open(os.path.join(HERE, "runs", f"{args.preset}_log.json"), "w") as f:
-        json.dump({"preset": args.preset, "params": params, "log": log}, f, indent=1)
+    torch.save({"cfg": cfg, "state": model.state_dict()}, os.path.join(HERE, "runs", f"{preset}.pt"))
+    with open(os.path.join(HERE, "runs", f"{preset}_log.json"), "w") as f:
+        json.dump({"preset": preset, "params": params, "log": log}, f, indent=1)
 
 
 if __name__ == "__main__":
