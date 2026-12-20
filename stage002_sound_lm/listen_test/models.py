@@ -152,6 +152,10 @@ class UnitLMConfig:
     dedup: bool = True        # collapse runs of the same unit (GSLM / TWIST / SLAM style)
     sr: int = 16000
     fps: float = 50.0         # HuBERT frame rate before dedup (25 for mhubert-25hz)
+    normalize: bool = True    # zero-mean/unit-var the waveform first (False for fairseq-style HuBERTs)
+    edge_pad: int = 0         # zero samples added at each end before HuBERT (slamkit uses 40)
+    n_specials: int = 0       # LM tokens below unit_offset (pad, bos); masked out when scoring
+    lm_loader: str = ""       # "" = AutoModelForCausalLM; "slamkit" = slamkit UnitLM safetensors
 
 
 class UnitLMScorer:
@@ -163,14 +167,23 @@ class UnitLMScorer:
         self.device = device
         self.hubert = (hubert or HubertModel.from_pretrained(cfg.hubert_id)).eval().to(device)
         self.C = torch.from_numpy(centroids if centroids is not None else np.load(cfg.km_centroids)).float().to(device)
-        self.lm = (lm or AutoModelForCausalLM.from_pretrained(cfg.lm_id)).eval().to(device)
+        if lm is None:
+            if cfg.lm_loader == "slamkit":
+                from unitlm_configs import load_slamkit_lm
+                lm = load_slamkit_lm(cfg.lm_id)
+            else:
+                lm = AutoModelForCausalLM.from_pretrained(cfg.lm_id)
+        self.lm = lm.eval().to(device)
         self.n_units = self.C.shape[0]
 
     @torch.no_grad()
     def units(self, wav: np.ndarray) -> np.ndarray:
         """Frame-level units (no dedup yet)."""
         x = torch.from_numpy(wav).float()[None].to(self.device)
-        x = (x - x.mean()) / (x.std() + 1e-7)
+        if self.cfg.normalize:
+            x = (x - x.mean()) / (x.std() + 1e-7)
+        if self.cfg.edge_pad:
+            x = torch.nn.functional.pad(x, (self.cfg.edge_pad, self.cfg.edge_pad))
         h = self.hubert(x, output_hidden_states=True).hidden_states[self.cfg.layer][0]  # (T, D)
         d = torch.cdist(h, self.C)
         return d.argmin(dim=1).cpu().numpy()
@@ -202,6 +215,8 @@ class UnitLMScorer:
             seq = np.r_[self.cfg.bos_id, seq]
             t0 += 1
         logits = self.lm(torch.from_numpy(seq)[None].to(self.device)).logits[0].float()
+        if self.cfg.n_specials:   # only real units can come next: renormalise over them
+            logits[:, :self.cfg.n_specials] = float("-inf")
         logp = torch.log_softmax(logits, -1).cpu().numpy()
         pos = np.arange(t0, len(seq))
         bits_u = -logp[pos - 1, seq[pos]] / LN2
