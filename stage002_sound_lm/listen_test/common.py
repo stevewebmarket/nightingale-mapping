@@ -92,6 +92,10 @@ class Item:
     repeat_score: float    # max log-mel correlation, target vs earlier 9 s
     excluded: bool
     exclude_reason: str = ""
+    pitch_hz: float = 0.0        # main lead-in, rough median pitch
+    swap_pitch_hz: float = 0.0
+    onset_rate: float = 0.0      # main lead-in, onsets per second
+    swap_onset_rate: float = 0.0
 
 
 def cut(x: np.ndarray, sr: int, start_s: float, dur_s: float) -> np.ndarray:
@@ -171,6 +175,36 @@ def repeat_score(window: np.ndarray, sr: int) -> float:
         p = (p - p.mean()) / (p.std() + 1e-6)
         best = max(best, float(np.dot(tgt, p) / len(tgt)))
     return best
+
+
+def pitch_and_rate(x: np.ndarray, sr: int) -> tuple[float, float]:
+    """Rough median pitch (Hz, voiced frames only) and onset rate (per s).
+
+    Used only to REPORT how well the swapped lead-in matches key and tempo
+    (review 1, controls). Simple autocorrelation pitch, spectral-flux onsets.
+    """
+    hop, win = int(0.01 * sr), int(0.04 * sr)
+    fr = np.lib.stride_tricks.sliding_window_view(x, win)[::hop]
+    f0s = []
+    lo, hi = int(sr / 1000), int(sr / 70)
+    e_thr = 0.1 * np.sqrt((fr ** 2).mean(axis=1)).max()
+    for f in fr[::2]:
+        if np.sqrt((f ** 2).mean()) < e_thr:
+            continue
+        f = f - f.mean()
+        ac = np.correlate(f, f, "full")[win - 1:]
+        lag = lo + int(np.argmax(ac[lo:hi]))
+        if ac[lag] > 0.5 * ac[0]:
+            f0s.append(sr / lag)
+    m = log_mel(x, sr)
+    flux = np.maximum(np.diff(m, axis=1), 0).sum(axis=0)
+    thr = flux.mean() + flux.std()
+    cand = np.nonzero((flux[1:-1] > thr) & (flux[1:-1] >= flux[:-2]) & (flux[1:-1] > flux[2:]))[0]
+    peaks, last = 0, -10**9
+    for c in cand:  # at most one onset per 150 ms
+        if c - last >= 15:
+            peaks, last = peaks + 1, c
+    return (float(np.median(f0s)) if f0s else 0.0), float(peaks / (len(x) / sr))
 
 
 def save_items(items: list[Item], path: str | Path) -> None:

@@ -110,7 +110,7 @@ def main():
             print(scorer.name, "target units per condition:", n)
         import sys
         sys.argv = ["analyse.py", str(d / "scores_musicgen-small.jsonl"), str(d / "scores_tiny-unitlm.jsonl"),
-                    "--out", str(d / "results")]
+                    "--out", str(d / "results"), "--items", str(d / "items.jsonl")]
         exec(compile(Path(analyse.__file__).read_text(), "analyse.py", "exec"), {"__name__": "__main__"})
         print("SELFTEST OK (random models: ignore the numbers)")
 

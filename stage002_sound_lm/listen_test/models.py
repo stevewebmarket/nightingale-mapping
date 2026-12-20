@@ -230,7 +230,12 @@ def leak_check(scorer, final: np.ndarray, last_samples: int, seed: int = 0) -> d
     new = {k: scorer.prepare_final(v, last_samples)["last"] for k, v in variants.items()}
     n_last = new["real"].shape[-1]
     old = {k: enc(v)[..., :n_last] for k, v in variants.items()}
+    def per_cb(d):  # changed context units per codebook (rows), for each replacement
+        a = np.atleast_2d(d["real"])
+        return {k: np.atleast_2d(d[k] != d["real"]).sum(axis=1).tolist() for k in ("silence", "noise")} | {"of": a.shape[1]}
     return {
+        "new_changed_per_codebook": per_cb(new),
+        "old_changed_per_codebook": per_cb(old),
         "new_identical": all(np.array_equal(new["real"], new[k]) for k in ("silence", "noise")),
         "old_identical": all(np.array_equal(old["real"], old[k]) for k in ("silence", "noise")),
         "old_units_changed_frac": float(np.mean([np.mean(old["real"] != old[k]) for k in ("silence", "noise")])),

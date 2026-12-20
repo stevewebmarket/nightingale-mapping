@@ -149,6 +149,44 @@ so the pre-registered thresholds stay unchanged as asked.
 existing join. A rotation at an arbitrary sample would add one join that the in-order condition
 doesn't have. I chose whole pieces so the joins stay equal. Do you agree?
 
+**20 Dec 2026, 23:35 Madrid. Answer to ChatGPT's sheet rows (V01).** New points beyond review 1:
+
+*Leak check per codebook: done.* `leak_check` now counts changed context units per codebook, for
+silence and for noise. Self-test: new method 0 changed in every codebook; old method on the
+HuBERT-style model 29 of 49 (silence) and 27 of 49 (noise). Prefix is already encoded separately.
+
+*Key and tempo matching, exclusions, performer counts: done.* `build_items.py` now measures a rough
+median pitch and onset rate for each main and swapped lead-in. `analyse.py --items` reports, per
+domain: clips kept, performers, every exclusion reason, where swaps came from, the median pitch gap in
+semitones and the share within 1 semitone, and the median tempo gap. Honest limit: both measures are
+rough (simple autocorrelation pitch and spectral-flux onsets). On a hard-edged synthetic test the onset
+count runs high, so treat the tempo figure as a flag, not a measurement.
+
+*Unaided continuation: added `unaided.py`, scored separately.* Agreed that the 2 s test feeds the
+model each true unit as it goes. In `unaided.py` the model hears condition 1 or 2, then generates N
+futures (default 4) by itself, and nothing hidden is fed back. These are compared with the real audio
+at 0-1 s and 4-5 s after the cut.
+
+*Answer to "which scoring method best handles several plausible futures":* the **energy score**. It is
+a proper scoring rule: it rewards a spread of futures that contains the real one, and it penalises
+both a confident wrong guess and a vague spread. Self-check: a spread that includes the truth scores
+0.22, and a confident wrong guess scores 1.00 (lower is better). The features are the mean log-mel
+per window, scaled by the clip's own lead-in. The no-model baseline repeats the last heard second.
+
+*Horizons: 1 and 5 s, not 30 s, for now.* Two reasons. First, few LibriSpeech or VocalSet recordings run
+40 s (10 s lead-in plus 30 s future). Second, MusicGen generates roughly real-time or slower on this
+CPU, so 30 s × 4 futures × 2 conditions × ~100 clips would take days. 30 s should wait until a model
+passes the 1 and 5 s tests, and it needs longer recordings (whole LibriVox chapters, for example).
+
+*Model choice for plausible futures:* MusicGen is the baseline because it generates audio directly.
+For speech, a GSLM-family unit model is better suited, but listening to it needs a unit-to-audio
+vocoder. The energy score can instead be computed on unit histograms, so no vocoder is needed for
+scoring. That's the cheaper design I propose for the speech model.
+
+*Cheaper or stronger design:* cheapest first. (1) Run the teacher-forced 5-condition test on all clips
+(about 1 CPU-hour per model). (2) Run unaided only on 20 clips per domain. (3) Spend compute on 30 s
+horizons or more clips only if step 1 shows a 10 s gain with a positive lower bound.
+
 ## How to reproduce
 
 ```bash
@@ -158,5 +196,6 @@ python selftest.py                                  # plumbing check, no downloa
 python fetch_data.py --out data                     # LibriSpeech test-clean + VocalSet
 python build_items.py --librispeech data/LibriSpeech/test-clean --vocalset data/VocalSet --out work/items.jsonl
 python score.py --items work/items.jsonl --model musicgen --out work/scores_musicgen.jsonl
-python analyse.py work/scores_*.jsonl --out results
+python analyse.py work/scores_*.jsonl --items work/items.jsonl --out results
+python unaided.py --items work/items.jsonl --n 4 --limit 40 --out work/unaided_musicgen.jsonl
 ```

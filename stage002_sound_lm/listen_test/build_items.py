@@ -21,7 +21,7 @@ import numpy as np
 import soundfile as sf
 
 from common import (EARLY_S, NEED_S, REPEAT_THRESHOLD, Item, cut, load_mono, repeat_score,
-                    rms, save_items, LAST_S)
+                    rms, save_items, LAST_S, pitch_and_rate)
 
 START_S = 0.5
 MAX_PER_PERFORMER = 3
@@ -79,8 +79,11 @@ def build(recs: list[dict]) -> list[Item]:
             quiet = 20 * np.log10(rms(w[t0:]) / rms(w)) < SILENCE_DB
             rep = repeat_score(w, FILTER_SR)
             reason = "silent target" if quiet else ("target repeats earlier audio" if rep > REPEAT_THRESHOLD else "")
+            p1, o1 = pitch_and_rate(w[:int(EARLY_S * FILTER_SR)], FILTER_SR)
+            p2, o2 = pitch_and_rate(cut(load_mono(sw["path"], FILTER_SR), FILTER_SR, START_S, EARLY_S), FILTER_SR)
             items.append(Item(iid, r["domain"], perf, str(r["path"]), START_S, str(sw["path"]), START_S,
-                              rel, round(rep, 4), bool(reason), reason))
+                              rel, round(rep, 4), bool(reason), reason,
+                              round(p1, 1), round(p2, 1), round(o1, 2), round(o2, 2)))
     return items
 
 
@@ -107,3 +110,8 @@ if __name__ == "__main__":
                 reasons[i.exclude_reason] += 1
         print(f"{d}: {len(kept)} kept of {len(ds)} from {len({i.performer for i in kept})} performers; "
               f"excluded {dict(reasons)}")
+        st = [abs(12 * np.log2(i.swap_pitch_hz / i.pitch_hz)) for i in kept if i.pitch_hz and i.swap_pitch_hz]
+        rt = [abs(np.log2(i.swap_onset_rate / i.onset_rate)) for i in kept if i.onset_rate and i.swap_onset_rate]
+        if st:
+            print(f"  swap match: median pitch gap {np.median(st):.1f} semitones "
+                  f"({np.mean(np.array(st) <= 1):.0%} within 1), median tempo gap {100*(2**np.median(rt)-1):.0f}%")

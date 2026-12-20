@@ -76,6 +76,31 @@ def analyse(rows):
     return out
 
 
+def clips_md(items_path):
+    """Exclusions, performer counts and swap key/tempo match, per domain (review 1)."""
+    from collections import Counter
+    from common import load_items
+    items = load_items(items_path)
+    lines = ["## Clips", ""]
+    for d in ("speech", "singing"):
+        ds = [i for i in items if i.domain == d]
+        if not ds:
+            continue
+        kept = [i for i in ds if not i.excluded]
+        st = [abs(12 * np.log2(i.swap_pitch_hz / i.pitch_hz)) for i in kept if i.pitch_hz and i.swap_pitch_hz]
+        rt = [abs(np.log2(i.swap_onset_rate / i.onset_rate)) for i in kept if i.onset_rate and i.swap_onset_rate]
+        lines += [f"**{d}**: {len(kept)} clips kept of {len(ds)}, from {len({i.performer for i in kept})} performers.",
+                  f"- Excluded: {dict(Counter(i.exclude_reason for i in ds if i.excluded)) or 'none'}",
+                  f"- Swap source: {dict(Counter(i.swap_relation for i in kept))}"]
+        if st:
+            lines.append(f"- Swap pitch gap (rough): median {np.median(st):.1f} semitones, "
+                         f"{np.mean(np.array(st) <= 1):.0%} within 1 semitone")
+        if rt:
+            lines.append(f"- Swap tempo gap (rough onset rate): median {100*(2**np.median(rt)-1):.0f}%")
+        lines.append("")
+    return "\n".join(lines)
+
+
 def pct(t):
     return f"{100*t[0]:+.1f}% (95% CI {100*t[1]:+.1f} to {100*t[2]:+.1f})"
 
@@ -106,6 +131,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("scores", nargs="+")
     ap.add_argument("--out", default="results")
+    ap.add_argument("--items", help="items.jsonl, to report exclusions and swap matching")
     a = ap.parse_args()
     groups = defaultdict(list)
     for p in a.scores:
@@ -116,5 +142,6 @@ if __name__ == "__main__":
     res = {k: analyse(v) for k, v in sorted(groups.items()) if len({r["performer"] for r in v}) >= 2}
     Path(a.out).mkdir(parents=True, exist_ok=True)
     Path(a.out, "results.json").write_text(json.dumps({f"{m}|{d}": r for (m, d), r in res.items()}, indent=1))
-    Path(a.out, "results.md").write_text(to_md(res))
-    print(to_md(res))
+    md = to_md(res) + ("\n\n" + clips_md(a.items) if a.items else "")
+    Path(a.out, "results.md").write_text(md)
+    print(md)
