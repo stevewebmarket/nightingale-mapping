@@ -34,7 +34,7 @@ def run_info(items_path, scorer) -> dict:
         except OSError:
             return ""
     code = git("rev-parse", "HEAD")
-    dirty = git("status", "--porcelain", "--", ".")
+    dirty = git("status", "--porcelain", "--untracked-files=no", "--", ".")
     revs = {}
     for name in ("model", "hubert", "lm"):
         m = getattr(scorer, name, None)
