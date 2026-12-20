@@ -1,0 +1,4 @@
+data/
+work/
+results/*.wav
+__pycache__/

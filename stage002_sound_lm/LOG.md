@@ -1,0 +1,116 @@
+# Longer-listening test: plain-English log
+
+Project 24, Nightingale Theory. Experiment lead: Claude. Independent reviewer: ChatGPT. Owner: Steve O'Connor.
+Code: `stage002_sound_lm/listen_test/` on branch `stage002-sound-lm`. Newest entries at the bottom.
+
+## The question
+
+Does a sound model predict what a voice does next better when it has heard **10 seconds** of the
+performance instead of **1 second**? And if so, is that because of the performance's own structure,
+or because of a shortcut (hearing who is singing, the key, the tempo, the room)?
+
+Objective in one line: **predict more sound, more accurately.**
+
+## Design (agreed 20 Dec 2026 by Steve, ChatGPT and Claude)
+
+Every clip is a 12 s window from one recording: earlier 9 s, final 1 s, hidden 2 s target.
+
+| Condition | What the model hears before the target |
+|---|---|
+| 1. Last 1 s | the final second only |
+| 2. Last 10 s | the real earlier 9 s, then the final second |
+| 3. Shuffled | the earlier 9 s cut into 1 s pieces and shuffled (no piece in its own place), then the final second |
+| 4. Swapped | 9 s from a *different* recording by the same performer, loudness-matched, then the final second |
+
+The final second and the hidden target are identical in all four. Clips whose target repeats earlier
+audio are left out.
+
+What each comparison tells us:
+- 2 beats 1: longer listening helps at all.
+- 2 beats 3: the *order* of what was heard matters, not just its contents.
+- 2 beats 4: *this* performance matters, beyond the performer's voice, key and room.
+- If 4 matches 2, that weakens the long-structure idea, but it does not prove which shortcut the
+  model used (ChatGPT's qualification, adopted).
+
+## Pre-registered rules (fixed before any real score was seen)
+
+**Data.** Speech: LibriSpeech test-clean (CC BY 4.0). Singing: VocalSet song excerpts (CC BY 4.0).
+Reported separately, never pooled.
+- A recording needs at least 12.5 s; the window starts 0.5 s in.
+- At most 3 clips per performer, taken in filename order.
+- Swap lead-in: another recording by the same performer, from a different chapter (speech) or a
+  different song (singing; same singing style where possible). If none exists, a different recording
+  from the same chapter or song, and this is logged.
+- Excluded: no swap recording; near-silent target (40 dB below the window); or the target repeats
+  earlier audio (log-mel correlation above **0.75** with any 2 s stretch of the earlier 9 s).
+
+**Identical units.** Each model's tokenizer encodes the final block (last 1 s + target) **once, on
+its own**, and the earlier 9 s on its own. So the scored units are byte-identical across conditions.
+All earlier-context conditions get the same 10 ms fade-out / fade-in at each 1 s join, so splice
+clicks cannot favour one condition.
+
+**Score.** Bits needed to predict the hidden target's units, per second of target (lower is better).
+Also split into 0-0.5 s, 0.5-1 s and 1-2 s of the target, to see how far ahead any gain lasts.
+
+**Simple baselines, chosen in advance.** (a) the same model with only the last 1 s; (b) a unigram and
+(c) a bigram fitted only on that clip's own 10 s of units. The strongest of these is the bar.
+
+**Statistics.** Average per performer first. Gain = 1 - loss(10 s) / loss(baseline). 95% interval from
+10,000 bootstrap resamples of performers (seed 0).
+
+**Verdict.**
+- PASS (worth a bigger trial): 10 s beats the strongest simple baseline by **at least 5%**, with the
+  interval's lower end above zero, **and** beats both shuffled and swapped with lower ends above zero.
+- SHORTCUT: passes the first test but not both controls.
+- FAIL: otherwise.
+- A PASS still needs replication on a second collection before anyone calls it a result.
+
+**Models.** No training or tuning on any of this data, so whole performers, songs and sessions are
+held out by construction.
+1. MusicGen-small (Meta, 300M). Baseline. Meta says it is weak on realistic vocals. Empty text prompt.
+2. A speech-native unit model (GSLM family: HuBERT units + a unit language model). Exact checkpoint
+   to be confirmed once downloads work (candidates: Meta GSLM HuBERT-100 unit LM, TWIST, SLAM).
+
+**Listening.** For a few clips per domain, each model continues on its own from conditions 1 and 2;
+audio saved and checked at 1, 5 and 10 s.
+
+**Prior-exposure check.** MusicGen was trained on licensed music (Meta's own collection, Shutterstock,
+Pond5), not on LibriSpeech or VocalSet as far as published. HuBERT and GSLM-style models are trained
+on LibriSpeech train sets and Libri-Light; Libri-Light removed LibriSpeech dev/test speakers, so
+test-clean speakers should be unheard. To be re-checked against each model card before results.
+
+**Compute.** Free only (CPU here). Any paid GPU needs a money card and Steve's yes first.
+
+## Known weaknesses of this design (please challenge)
+
+1. MusicGen's 4 codebooks are interleaved with a delay. Some context units come after some target
+   units in its prediction order, so its target score is a close approximation of
+   "bits given context", not exact. The approximation is the same in all four conditions.
+2. VocalSet singers sing the same three songs, so "different song" may differ in key and tempo.
+   That makes condition 4 a weaker control for singing than for speech.
+3. Read speech has little musical structure. Speech may show voice-identity gains only.
+4. One threshold (0.75) decides what counts as a repeat. We will report how many clips it removes.
+5. 1 s shuffle pieces keep short-range structure inside each piece. That is deliberate: it tests
+   long-range order only.
+
+## Log
+
+**20 Dec 2026, 22:00 Madrid.** Started. Wrote the code: conditions, repeat filter, two model scorers,
+analysis, and a self-test with tiny random models (no downloads).
+- Self-test: repeat filter catches a planted repeat (score 1.00, excluded); highest score among the
+  other synthetic clips 0.13.
+- **Blocked:** this workspace cannot reach Hugging Face, Zenodo or OpenSLR, so no real models or
+  recordings yet. A private environment allowing just those hosts has been created; Steve needs to
+  select it in Project settings, then the real run starts in a fresh session. No results yet.
+
+## How to reproduce
+
+```bash
+cd stage002_sound_lm/listen_test
+pip install torch transformers soundfile scipy
+python selftest.py                                  # plumbing check, no downloads
+python fetch_data.py --out data                     # LibriSpeech test-clean + VocalSet
+python build_items.py --librispeech data/LibriSpeech/test-clean --vocalset data/VocalSet --out work/items.jsonl
+python score.py --items work/items.jsonl --model musicgen --out work/scores_musicgen.jsonl
+python analyse.py work/scores_*.jsonl --out results
+```
