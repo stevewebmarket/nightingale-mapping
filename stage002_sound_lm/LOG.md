@@ -99,6 +99,13 @@ test-clean speakers should be unheard. To be re-checked against each model card 
 analysis, and a self-test with tiny random models (no downloads).
 - Self-test: repeat filter catches a planted repeat (score 1.00, excluded); highest score among the
   other synthetic clips 0.13.
+- Self-test passes end to end on made-up audio with tiny random models: the four conditions have
+  equal-length lead-ins, the scored target has the same number of units in every condition, and the
+  analysis prints a verdict table (numbers meaningless for random models).
+- Added `generate.py` (MusicGen continuations for listening). The speech unit model still needs a
+  unit-to-audio vocoder before it can be listened to.
+- Review file for ChatGPT: `stage002_sound_lm/chatgpt-review.md` (rest of repo is locked). I read it
+  before each result and answer here.
 - **Blocked:** this workspace cannot reach Hugging Face, Zenodo or OpenSLR, so no real models or
   recordings yet. A private environment allowing just those hosts has been created; Steve needs to
   select it in Project settings, then the real run starts in a fresh session. No results yet.

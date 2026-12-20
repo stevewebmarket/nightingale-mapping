@@ -50,12 +50,12 @@ def fake_data(root: Path):
 def tiny_musicgen():
     from transformers import (EncodecConfig, MusicgenConfig, MusicgenDecoderConfig,
                               MusicgenForConditionalGeneration, T5Config)
-    cfg = MusicgenConfig.from_sub_models_config(
-        T5Config(d_model=16, d_ff=32, num_layers=1, num_heads=2, vocab_size=32, d_kv=8),
-        EncodecConfig(sampling_rate=32000, upsampling_ratios=[8, 5, 4, 4], codebook_size=64,
+    cfg = MusicgenConfig(
+        text_encoder=T5Config(d_model=16, d_ff=32, num_layers=1, num_heads=2, vocab_size=32, d_kv=8),
+        audio_encoder=EncodecConfig(sampling_rate=32000, upsampling_ratios=[8, 5, 4, 4], codebook_size=64,
                       hidden_size=16, num_filters=4, num_lstm_layers=1, target_bandwidths=[2.2],
                       codebook_dim=16, audio_channels=1, chunk_length_s=None, overlap=None),
-        MusicgenDecoderConfig(vocab_size=64, num_codebooks=4, hidden_size=32, num_hidden_layers=2,
+        decoder=MusicgenDecoderConfig(vocab_size=64, num_codebooks=4, hidden_size=32, num_hidden_layers=2,
                               num_attention_heads=2, ffn_dim=64, pad_token_id=64, bos_token_id=64,
                               max_position_embeddings=2048))
     m = MusicgenForConditionalGeneration(cfg)

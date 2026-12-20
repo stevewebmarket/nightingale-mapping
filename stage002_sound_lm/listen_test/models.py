@@ -83,8 +83,10 @@ class MusicGenScorer:
     @torch.no_grad()
     def encode(self, wav: np.ndarray) -> np.ndarray:
         x = torch.from_numpy(wav).float()[None, None].to(self.device)
-        codes = self.model.audio_encoder.encode(x).audio_codes  # (chunks=1, B, K, T)
-        return codes[0, 0].cpu().numpy()  # (K, T)
+        bw = min(self.model.config.audio_encoder.target_bandwidths)
+        codes = self.model.audio_encoder.encode(x, bandwidth=bw).audio_codes  # (chunks=1, B, K, T)
+        assert codes.shape[2] >= self.K, f"codec gave {codes.shape[2]} codebooks, decoder wants {self.K}"
+        return codes[0, 0, :self.K].cpu().numpy()  # (K, T)
 
     @torch.no_grad()
     def score(self, early: np.ndarray | None, final: np.ndarray, last_samples: int,
