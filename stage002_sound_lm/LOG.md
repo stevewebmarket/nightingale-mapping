@@ -324,3 +324,13 @@ unless a money card is approved.
   lead-in after which every further step up (0.1 -> 1 -> 3 -> 10 s) no longer helps with a lower bound
   above zero. Reported as a lead-in : horizon ratio.
 - Cost check on one clip: about 2 minutes per clip on 4 CPU cores, so about 2 hours for all 57.
+
+**21 Dec 2026, 01:35 Madrid. Two measurement bugs fixed after looking at the first 5 clips (before any
+analysis).** (1) The heard audio and the hidden target were resampled to 16 kHz separately, which put a
+small artificial edge exactly at the cut and hurt every short-horizon score. Now the whole window is
+resampled once and then split; model and codec continuations are resampled with 100 ms of real context
+in front. (2) Near-silent frames gave log-mel values near log(1e-8) and dominated the spectrum error.
+Now power is floored 40 dB below the mean of the last heard second (same floor for every predictor and
+the truth). Nothing else in the rules changed. Check: linear prediction then scores 23.5 dB over the
+first 1 ms of a sustained sung vowel but under 9 dB on most speech, so short-range speech is genuinely
+hard, not a bug. The run restarted from zero.

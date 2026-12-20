@@ -88,13 +88,21 @@ def period_forecast(ctx: np.ndarray, n: int) -> np.ndarray:
 
 
 # ---------------------------------------------------------------- metrics
-def frames_after_cut(full: np.ndarray, cut: int) -> tuple[np.ndarray, np.ndarray]:
+MEL_FLOOR = 1e-4   # power floor, relative to the mean mel power of the last heard second (-40 dB)
+
+
+def frames_after_cut(full: np.ndarray, cut: int, ref: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
     """log-mel and pitch for 10 ms frames whose centres are at cut+5 ms, cut+15 ms, ...
     `full` = heard context + continuation, so the first frames straddle the cut the same
     way for every predictor."""
     start = cut + 80 - WIN // 2      # first centre at cut + 5 ms
     seg = full[start:]
     m = log_mel(seg, SR)             # (64, frames), 25 ms windows every 10 ms
+    # Floor near-silence at -40 dB below the last heard second, so silent frames cannot
+    # dominate the error with log(1e-8) values (bug found in the first 5 clips, see LOG.md).
+    r = full[max(0, cut - SR):cut] if ref is None else ref
+    p_ref = np.exp(log_mel(r, SR)).mean()
+    m = np.log(np.exp(m) + MEL_FLOOR * p_ref)
     f0 = f0_track(seg, SR, hop_s=0.01, win_s=0.025)
     k = min(m.shape[1], len(f0))
     return m[:, :k], f0[:k]
@@ -188,10 +196,15 @@ def run(items_path, out_path, n, limit):
             w = cut_s(load_mono(it.source, fut.sr), fut.sr, it.start_s, NEED_S)   # real, unspliced audio
             cut32 = int(round((EARLY_S + LAST_S) * fut.sr))
             ctx10_32, target32 = w[:cut32], w[cut32:]
-            truth = rs(target32, fut.sr, SR)
-            ctx10 = rs(ctx10_32, fut.sr, SR)
+            w16 = rs(w, fut.sr, SR)                      # resample the whole window once, then split,
+            cut = int(round((EARLY_S + LAST_S) * SR))    # so there is no resampling edge at the cut
+            ctx10, truth = w16[:cut], w16[cut:]
             ntar = len(truth)
-            cut = len(ctx10)
+            tail32 = ctx10_32[-fut.sr // 10:]            # 100 ms of real context, to resample continuations
+
+            def after_cut16(cont32):                     # continuation at 16 kHz, resampled with real context in front
+                y = rs(np.concatenate([tail32, cont32]), fut.sr, SR)
+                return y[SR // 10:SR // 10 + ntar]
             mel_t, f0_t = frames_after_cut(np.concatenate([ctx10, truth]), cut)
             row = {"item_id": it.item_id, "domain": it.domain, "performer": it.performer, "n": n, "scores": {}}
 
@@ -205,17 +218,17 @@ def run(items_path, out_path, n, limit):
                 m, f = feats(w)
                 add(name, w, m, f)
             # hold: repeat the last heard log-mel frame and the last voiced pitch
-            m_ctx, f_ctx = frames_after_cut(ctx10, cut - int(0.1 * SR))     # frames over the last 100 ms
+            m_ctx, f_ctx = frames_after_cut(ctx10, cut - int(0.1 * SR), ref=ctx10[-SR:])   # last 100 ms
             last_mel = m_ctx[:, -3]                                         # centred 25 ms before the cut
             fv = f_ctx[np.isfinite(f_ctx)]
             add("hold", None, np.repeat(last_mel[:, None], mel_t.shape[1], 1),
                 np.full(len(f0_t), fv[-1] if len(fv) else np.nan))
-            cw = rs(fut.codec(np.concatenate([ctx10_32, target32]))[len(ctx10_32):], fut.sr, SR)[:ntar]
+            cw = after_cut16(fut.codec(np.concatenate([ctx10_32, target32]))[len(ctx10_32):])
             m, f = feats(cw)
             add("codec_ceiling", cw, m, f)
             for L in LEADINS:
                 name, ctx32 = f"model_L{L:g}", ctx10_32[-int(round(L * fut.sr)):]
-                futs = np.stack([rs(w, fut.sr, SR)[:ntar] for w in fut.generate(ctx32, 2.0)])
+                futs = np.stack([after_cut16(c) for c in fut.generate(ctx32, 2.0)])
                 fm = [feats(w) for w in futs]
                 mel_mean = np.mean([a for a, _ in fm], axis=0)
                 f0s = np.stack([b for _, b in fm])
