@@ -133,12 +133,17 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="results")
     ap.add_argument("--items", help="items.jsonl, to report exclusions and swap matching")
     a = ap.parse_args()
+    keep = None
+    if a.items:  # only score rows for clips that are kept in the current items file
+        from common import load_items
+        keep = {i.item_id for i in load_items(a.items) if not i.excluded}
     groups = defaultdict(list)
     for p in a.scores:
         for l in Path(p).read_text().splitlines():
             if l.strip():
                 r = json.loads(l)
-                groups[(r["model"], r["domain"])].append(r)
+                if keep is None or r["item_id"] in keep:
+                    groups[(r["model"], r["domain"])].append(r)
     res = {k: analyse(v) for k, v in sorted(groups.items()) if len({r["performer"] for r in v}) >= 2}
     Path(a.out).mkdir(parents=True, exist_ok=True)
     Path(a.out, "results.json").write_text(json.dumps({f"{m}|{d}": r for (m, d), r in res.items()}, indent=1))

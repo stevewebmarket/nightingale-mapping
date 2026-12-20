@@ -42,10 +42,15 @@ def scan_librispeech(root: Path):
 
 def scan_vocalset(root: Path):
     # VocalSet: <root>/<singer>/excerpts/<technique>/<singer>_<song>_<technique>.wav
+    # A few files leave out the singer prefix (e.g. male10/.../caro_vibrato.wav),
+    # so the singer comes from the folder name (female9 -> f9, male10 -> m10).
     for f in sorted(root.glob("**/excerpts/**/*.wav")):
+        folder = f.parent.parent.parent.name
+        singer = folder.replace("female", "f").replace("male", "m")
         parts = f.stem.split("_")
-        singer = parts[0]
-        song = parts[1] if len(parts) > 1 else f.stem
+        if parts[0] == singer:
+            parts = parts[1:]
+        song = parts[0] if parts else f.stem
         yield dict(path=f, domain="singing", performer=f"vs-{singer}", group=song, style=f.parent.name)
 
 
