@@ -23,7 +23,7 @@ CHUNK_S = 1.0      # shuffle unit for condition 3
 XFADE_S = 0.02     # crossfade at every chunk join (all conditions)
 NEED_S = EARLY_S + LAST_S + TARGET_S
 REPEAT_THRESHOLD = 0.75   # max log-mel correlation allowed between target and earlier audio
-CONDITIONS = ("c1_last1s", "c2_last10s", "c3_shuffled", "c4_swapped")
+CONDITIONS = ("c1_last1s", "c2_last10s", "c3_shuffled", "c4_swapped", "c5_rotated")
 
 
 def load_mono(path: str | Path, sr: int) -> np.ndarray:
@@ -73,6 +73,9 @@ def make_early(early: np.ndarray, sr: int, mode: str, rng: np.random.Generator) 
     chunks = [early[i * c:(i + 1) * c] for i in range(int(round(EARLY_S / CHUNK_S)))]
     if mode == "shuffled":
         chunks = [chunks[i] for i in derangement(len(chunks), rng)]
+    elif mode == "rotated":  # review point 2: same pieces, same order, one real break
+        k = int(rng.integers(1, len(chunks)))
+        chunks = chunks[k:] + chunks[:k]
     return join_chunks(chunks, sr)
 
 
@@ -101,8 +104,9 @@ def build_conditions(item: Item, sr: int, seed: int = 0) -> dict:
 
     final  = last 1 s + hidden 2 s target (identical for every condition)
     early  = None (c1) or a 9 s waveform (c2 in order, c3 shuffled, c4 swapped)
-    Models must encode `final` once, on its own, so the scored units are
-    byte-identical across conditions.
+    Models encode the last 1 s on its own (context) and last 1 s + target
+    together (target units only), so scored units are identical across
+    conditions and context units never depend on the hidden target.
     """
     rng = np.random.default_rng(zlib.crc32(f"{item.item_id}|{seed}".encode()))
     x = load_mono(item.source, sr)
@@ -119,6 +123,7 @@ def build_conditions(item: Item, sr: int, seed: int = 0) -> dict:
             "c2_last10s": make_early(early, sr, "ordered", rng),
             "c3_shuffled": make_early(early, sr, "shuffled", rng),
             "c4_swapped": make_early(sw.astype(np.float32), sr, "ordered", rng),
+            "c5_rotated": make_early(early, sr, "rotated", rng),
         },
     }
 

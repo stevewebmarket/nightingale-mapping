@@ -98,9 +98,10 @@ def main():
             c = build_conditions(it, scorer.sr)
             lens = {k: (None if v is None else len(v)) for k, v in c["early"].items()}
             assert len(set(v for v in lens.values() if v)) == 1, lens
-            # the target units must be identical across conditions: same final block every time
-            enc = scorer.encode if hasattr(scorer, "encode") else scorer.units
-            assert np.array_equal(enc(c["final"]), enc(c["final"]))
+            from models import leak_check
+            lc = leak_check(scorer, c["final"], c["last_samples"])
+            print(scorer.name, "leak check:", lc)
+            assert lc["new_identical"], "context units depend on hidden audio"
             out = d / f"scores_{scorer.name}.jsonl"
             score.run(d / "items.jsonl", out, scorer)
             rows = [__import__("json").loads(l) for l in out.read_text().splitlines()]

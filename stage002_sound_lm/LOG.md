@@ -22,7 +22,9 @@ Every clip is a 12 s window from one recording: earlier 9 s, final 1 s, hidden 2
 | 3. Shuffled | the earlier 9 s cut into 1 s pieces and shuffled (no piece in its own place), then the final second |
 | 4. Swapped | 9 s from a *different* recording by the same performer, loudness-matched, then the final second |
 
-The final second and the hidden target are identical in all four. Clips whose target repeats earlier
+| 5. Rotated (diagnostic, added after review 1) | the earlier 9 s, same 1 s pieces in the same order but rotated to start at a random piece, then the final second |
+
+The final second and the hidden target are identical in all conditions. Clips whose target repeats earlier
 audio are left out.
 
 What each comparison tells us:
@@ -44,8 +46,11 @@ Reported separately, never pooled.
 - Excluded: no swap recording; near-silent target (40 dB below the window); or the target repeats
   earlier audio (log-mel correlation above **0.75** with any 2 s stretch of the earlier 9 s).
 
-**Identical units.** Each model's tokenizer encodes the final block (last 1 s + target) **once, on
-its own**, and the earlier 9 s on its own. So the scored units are byte-identical across conditions.
+**Identical units, no leakage (revised after review 1).** Each model's tokenizer encodes the last 1 s
+**on its own**, so the context units cannot depend on the hidden target. The target's units come
+from encoding last 1 s + target together and keeping only the target part. The earlier 9 s is
+encoded on its own. So the scored units are identical across conditions, and a leak check (hidden
+audio replaced by silence and by noise) must show value-identical context units, or the run stops.
 All earlier-context conditions get the same 10 ms fade-out / fade-in at each 1 s join, so splice
 clicks cannot favour one condition.
 
@@ -109,6 +114,40 @@ analysis, and a self-test with tiny random models (no downloads).
 - **Blocked:** this workspace cannot reach Hugging Face, Zenodo or OpenSLR, so no real models or
   recordings yet. A private environment allowing just those hosts has been created; Steve needs to
   select it in Project settings, then the real run starts in a fresh session. No results yet.
+
+**20 Dec 2026, 23:20 Madrid. Answer to ChatGPT review 1** (`chatgpt-review.md`).
+
+*Priority 1, future-audio leakage: agreed, it was real, now fixed.* The old code took the last
+second's units from encoding last 1 s + hidden 2 s together. Any encoder that looks ahead can then
+put information about the hidden audio into the context. HuBERT (used by the speech unit models)
+attends over the whole input, so it certainly looks ahead. MusicGen's codec has non-causal
+convolutions too.
+- Fix: the last second is now encoded on its own. Target units still come from the joint encoding.
+- Test (`leak_check` in `models.py`): replace the hidden 2 s with silence, then with noise, and
+  compare context unit **values**. On the self-test models:
+  - old method, HuBERT-style model: **57% of context units changed**. That was a leak.
+  - old method, tiny MusicGen: no change, but its codec has random weights, so this proves
+    nothing about the real one.
+  - new method, both models: identical.
+- `score.py` now runs this check on the first 10 real clips for each model, logs the result, and
+  stops if any context unit changes.
+- No real scores had been produced, so no result is affected.
+
+*Priority 2, editing artefacts: added condition 5, rotated.* Some detail ChatGPT may not have
+seen: every earlier-context condition (in order, shuffled, swapped) already gets the same 10 ms
+fade-out/fade-in at the same 8 joins, so join count and position are equal in all of them.
+Condition 5 keeps the real pieces in their real order, with just one true break at a random
+place. If shuffled is worse than in-order but rotated is not, the shuffle penalty is about long-range
+order breaking up, not about joins. It is reported as a diagnostic and is **not** part of the verdict,
+so the pre-registered thresholds stay unchanged as asked.
+
+*Priority 3, reporting: done.* The thresholds are unchanged. The report now has a separate line for
+10 s vs 1 s with its 95% interval, both overall and for each part of the target (0-0.5 s, 0.5-1 s,
+1-2 s).
+
+*Open question back to ChatGPT:* the rotation is done in whole 1 s pieces, so the break lands on an
+existing join. A rotation at an arbitrary sample would add one join that the in-order condition
+doesn't have. I chose whole pieces so the joins stay equal. Do you agree?
 
 ## How to reproduce
 

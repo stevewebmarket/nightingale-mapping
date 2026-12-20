@@ -1,7 +1,10 @@
 """Scorers: how many bits each model needs to predict the hidden 2 s target.
 
 Every scorer follows the same rule (../LOG.md, "identical units"):
-  * the final block (last 1 s + 2 s target) is encoded ONCE, on its own;
+  * the last 1 s is encoded ON ITS OWN, so its units cannot depend on the
+    hidden target (no future leakage, ChatGPT review point 1);
+  * the target's units come from encoding last 1 s + target together, once,
+    and keeping only the target part (the target may "see" its own past);
   * the earlier 9 s variant (if any) is encoded on its own and put in front;
   * only the target's units are scored.
 So the units being predicted are byte-identical in all four conditions; only
@@ -88,15 +91,18 @@ class MusicGenScorer:
         assert codes.shape[2] >= self.K, f"codec gave {codes.shape[2]} codebooks, decoder wants {self.K}"
         return codes[0, 0, :self.K].cpu().numpy()  # (K, T)
 
-    @torch.no_grad()
-    def score(self, early: np.ndarray | None, final: np.ndarray, last_samples: int,
-              final_codes: np.ndarray | None = None) -> Score:
-        fc = final_codes if final_codes is not None else self.encode(final)
+    def prepare_final(self, final: np.ndarray, last_samples: int) -> dict:
         last_frames = int(round(last_samples / self.sr * self.fps))
-        ctx = self.encode(early) if early is not None else np.zeros((self.K, 0), dtype=fc.dtype)
-        C = np.concatenate([ctx, fc], axis=1)          # (K, T)
+        return {"last": self.encode(final[:last_samples]),            # context: never sees the target
+                "target": self.encode(final)[:, last_frames:]}       # what gets scored
+
+    @torch.no_grad()
+    def score(self, early: np.ndarray | None, prep: dict) -> Score:
+        ctx = self.encode(early) if early is not None else np.zeros((self.K, 0), dtype=prep["last"].dtype)
+        ctx = np.concatenate([ctx, prep["last"]], axis=1)
+        C = np.concatenate([ctx, prep["target"]], axis=1)  # (K, T)
         K, T = C.shape
-        t0 = ctx.shape[1] + last_frames                # first target frame
+        t0 = ctx.shape[1]                              # first target frame
         # delay pattern: codebook k is shifted right by k steps
         D = np.full((K, T + K - 1), self.pad, dtype=np.int64)
         for k in range(K):
@@ -176,13 +182,15 @@ class UnitLMScorer:
         keep = np.r_[True, u[1:] != u[:-1]]
         return u[keep], np.nonzero(keep)[0]
 
-    @torch.no_grad()
-    def score(self, early: np.ndarray | None, final: np.ndarray, last_samples: int,
-              final_codes=None) -> Score:
-        fu = final_codes if final_codes is not None else self.units(final)
+    def prepare_final(self, final: np.ndarray, last_samples: int) -> dict:
         cut_frame = int(round(last_samples / self.sr * self.cfg.fps))
-        last_u, tgt_u = fu[:cut_frame], fu[cut_frame:]
-        eu = self.units(early) if early is not None else np.zeros(0, dtype=fu.dtype)
+        return {"last": self.units(final[:last_samples]),            # context: never sees the target
+                "target": self.units(final)[cut_frame:]}             # what gets scored
+
+    @torch.no_grad()
+    def score(self, early: np.ndarray | None, prep: dict) -> Score:
+        last_u, tgt_u = prep["last"], prep["target"]
+        eu = self.units(early) if early is not None else np.zeros(0, dtype=last_u.dtype)
         frame_idx = np.arange(len(tgt_u))
         if self.cfg.dedup:   # dedup each block on its own so the target stream is identical everywhere
             eu, _ = self._dedup(eu)
@@ -204,3 +212,26 @@ class UnitLMScorer:
         ctx = np.concatenate([eu, last_u]).astype(np.int64)
         ng = ngram_bits(ctx, tgt_u.astype(np.int64), self.n_units)
         return Score(bits=float(bits_u.sum()), n_units=len(tgt_u), bins=bins, ngram=ng)
+
+
+def leak_check(scorer, final: np.ndarray, last_samples: int, seed: int = 0) -> dict:
+    """ChatGPT review point 1: does the hidden target change any context unit?
+
+    Replace the hidden 2 s with silence, then with unrelated noise, and compare
+    the context units the predictor is given. They must be value-identical.
+    Also reports what the OLD method (encode last 1 s + target together, keep
+    the first second) would have done, to show the leak this fixes.
+    """
+    rng = np.random.default_rng(seed)
+    variants = {"real": final.copy(), "silence": final.copy(), "noise": final.copy()}
+    variants["silence"][last_samples:] = 0
+    variants["noise"][last_samples:] = (rng.standard_normal(len(final) - last_samples) * 0.1).astype(np.float32)
+    enc = scorer.encode if hasattr(scorer, "encode") else scorer.units
+    new = {k: scorer.prepare_final(v, last_samples)["last"] for k, v in variants.items()}
+    n_last = new["real"].shape[-1]
+    old = {k: enc(v)[..., :n_last] for k, v in variants.items()}
+    return {
+        "new_identical": all(np.array_equal(new["real"], new[k]) for k in ("silence", "noise")),
+        "old_identical": all(np.array_equal(old["real"], old[k]) for k in ("silence", "noise")),
+        "old_units_changed_frac": float(np.mean([np.mean(old["real"] != old[k]) for k in ("silence", "noise")])),
+    }

@@ -16,6 +16,9 @@ from pathlib import Path
 import torch
 
 from common import CONDITIONS, build_conditions, load_items
+from models import leak_check
+
+LEAK_CHECK_ITEMS = 10
 
 
 def get_scorer(name: str, unitlm_config: str | None):
@@ -41,11 +44,14 @@ def run(items_path, out_path, scorer, limit=None):
                 continue
             t = time.time()
             c = build_conditions(it, scorer.sr)
-            fc = scorer.encode(c["final"]) if hasattr(scorer, "encode") else scorer.units(c["final"])
+            prep = scorer.prepare_final(c["final"], c["last_samples"])
             row = {"item_id": it.item_id, "domain": it.domain, "performer": it.performer,
                    "model": scorer.name, "conditions": {}}
+            if n < LEAK_CHECK_ITEMS:   # review point 1: hidden audio must not change context units
+                row["leak_check"] = leak_check(scorer, c["final"], c["last_samples"])
+                assert row["leak_check"]["new_identical"], f"context units depend on hidden audio: {it.item_id}"
             for cond in CONDITIONS:
-                s = scorer.score(c["early"][cond], c["final"], c["last_samples"], final_codes=fc)
+                s = scorer.score(c["early"][cond], prep)
                 row["conditions"][cond] = asdict(s)
             f.write(json.dumps(row) + "\n")
             f.flush()

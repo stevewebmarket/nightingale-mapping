@@ -62,6 +62,7 @@ def analyse(rows):
     out["gain_vs_c1"] = gain_ci(c2, cond["c1_last1s"], rng)
     out["gain_vs_c3_shuffled"] = gain_ci(c2, cond["c3_shuffled"], rng)
     out["gain_vs_c4_swapped"] = gain_ci(c2, cond["c4_swapped"], rng)
+    out["gain_vs_c5_rotated"] = gain_ci(c2, cond["c5_rotated"], rng)   # diagnostic, not in verdict
     bins = list(rows[0]["conditions"]["c1_last1s"]["bins"])
     out["gain_vs_c1_by_bin"] = {}
     for b in bins:
@@ -86,13 +87,16 @@ def to_md(res):
                   f"{r['n_items']} clips from {r['n_performers']} performers.", "",
                   "| Condition | Bits per second of hidden target |", "|---|---|"]
         names = {"c1_last1s": "1. Last 1 s only", "c2_last10s": "2. Last 10 s",
-                 "c3_shuffled": "3. Earlier 9 s shuffled", "c4_swapped": "4. Earlier 9 s from another recording"}
+                 "c3_shuffled": "3. Earlier 9 s shuffled", "c4_swapped": "4. Earlier 9 s from another recording",
+                 "c5_rotated": "5. Earlier 9 s rotated (diagnostic)"}
         lines += [f"| {names[c]} | {v:.1f} |" for c, v in r["bits_per_s"].items()]
         lines += [f"| Unigram on 10 s (no model) | {r['baselines_bits_per_s']['unigram on 10 s context']:.1f} |",
                   f"| Bigram on 10 s (no model) | {r['baselines_bits_per_s']['bigram on 10 s context']:.1f} |", "",
+                  f"- **10 s vs 1 s: {pct(r['gain_vs_c1'])}**",
                   f"- 10 s vs strongest simple baseline ({r['strongest_baseline']}): {pct(r['gain_vs_strongest'])}",
                   f"- 10 s vs shuffled: {pct(r['gain_vs_c3_shuffled'])}",
                   f"- 10 s vs swapped: {pct(r['gain_vs_c4_swapped'])}",
+                  f"- 10 s vs rotated (diagnostic, not in verdict): {pct(r['gain_vs_c5_rotated'])}",
                   "- 10 s vs 1 s, by part of the target: " +
                   "; ".join(f"{b}: {pct(t)}" for b, t in r["gain_vs_c1_by_bin"].items()), ""]
     return "\n".join(lines)
