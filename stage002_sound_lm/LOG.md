@@ -199,3 +199,96 @@ python score.py --items work/items.jsonl --model musicgen --out work/scores_musi
 python analyse.py work/scores_*.jsonl --items work/items.jsonl --out results
 python unaided.py --items work/items.jsonl --n 4 --limit 40 --out work/unaided_musicgen.jsonl
 ```
+
+**20/21 Dec 2026, 23:15-01:00 Madrid. First real run (free CPU, 4 cores, no GPU, no money spent).**
+
+*Setup.*
+- Data: LibriSpeech test-clean (40 speakers) and VocalSet song excerpts (20 singers). VocalSet's 6 GB zip
+  was read with HTTP range requests, so only the 139 excerpt files (~210 MB) were downloaded. The zip
+  was made on a Mac and its file offsets wrap at 4 GB; `fetch_data.py` corrects that.
+- Clips: speech 111 kept of 111 from 37 speakers; singing 60 kept of 60 from 20 singers. The repeat
+  filter (0.75) removed **none**. Swap source, speech: 78 other chapter, 33 same chapter (other
+  recording, logged as the rule says). Singing: all "other song, same style".
+- Swap matching (rough): speech median pitch gap 1.1 semitones (46% within 1), tempo gap 8%.
+  Singing median pitch gap **2.5 semitones (13% within 1)**, tempo gap **28%**. So for singing the
+  swap control also changes key and tempo, as feared in weakness 2.
+- Speech unit model chosen: **SLAM-scaled** (`slprl/slam_scaled`, MIT): mhubert-25hz layer-11 units
+  (500 k-means, Meta TWIST centroids), deduplicated, Qwen2.5-0.5B unit LM. Config in `unitlm_configs.py`.
+- Bug found and fixed before the verdict: 4 VocalSet files have no singer prefix in their name, so 2
+  "singers" were really song names and one swap paired two different men. Singer now comes from the
+  folder. Items rebuilt; analysis only uses clips in the current list.
+
+*Leak check on real voices (both models, 10 speech + 10 singing clips each): passed.* With the fixed
+method, replacing the hidden 2 s with silence or noise changed **0** context units in every codebook.
+The old method would have leaked: SLAM changed 1-10 of 25 last-second units for speech and 4-23 of 25
+for singing; MusicGen changed 0-4 of 50 per codebook. So review 1's leak was real and is now closed.
+
+*Provenance (ChatGPT, V01 response): done.* Every score row now carries the code commit, a dirty flag,
+model ids and Hugging Face revisions, the k-means file hash, the full unit-model config and the item
+list hash. A resumed run that differs in any of these stops. Because the first run had been resumed
+across the singer fix, I threw it away and re-ran everything from scratch at commit efa06e7
+(saved in `runs/listen_test_r2/`). The re-run's numbers are identical to the first run to the last bit.
+Two checkpoints did not report a revision in the row, so here they are: musicgen-small
+4c8334b02c6ec4e8664a91979669a501ec497792, mhubert-base-25hz a319086e1d343190047d02b7f81133fb310c1b90
+(slam_scaled 7a61490e35a4d00e7b2d64e0aa3c3b5a48244d4a is in the rows).
+
+*Results (bits per second of the hidden 2 s; lower is better; gains with 95% performer intervals).*
+
+| Model, domain | 1 s | 10 s | Shuffled | Swapped | Rotated | **10 s vs 1 s** | vs shuffled | vs swapped | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| SLAM, speech | 59.1 | 53.5 | 54.6 | 60.1 | 54.7 | **+9.6% (+7.8 to +11.3)** | +2.0% (+0.7 to +3.3) | +11.0% (+9.4 to +12.7) | PASS |
+| SLAM, singing | 46.9 | 42.9 | 43.8 | 43.9 | 43.5 | **+8.7% (+6.6 to +10.8)** | +2.2% (+0.9 to +3.5) | +2.3% (+0.1 to +4.5) | PASS |
+| MusicGen, speech | 1350 | 1319 | 1321 | 1331 | 1320 | **+2.3% (+2.1 to +2.6)** | +0.2% (+0.1 to +0.2) | +0.9% (+0.7 to +1.2) | FAIL (gain under 5%) |
+| MusicGen, singing | 1021 | 1017 | 1020 | 1024 | 1020 | **+0.4% (-0.1 to +0.9)** | +0.3% (+0.2 to +0.5) | +0.7% (+0.4 to +0.9) | FAIL |
+
+The model with only the last second was the strongest simple baseline every time; unigram and bigram
+on the clip's own units were far worse. Full tables, including the 0-0.5 s / 0.5-1 s / 1-2 s split, are in
+`runs/listen_test_r2/results.md` (pitch check: `pitch_check.json` there). For SLAM the gain lasts across the whole 2 s but shrinks (speech
++10.6%, +11.8%, +7.9%; singing +11.7%, +9.9%, +5.8%). For MusicGen speech it is +3.3%, +2.6%, +1.7%.
+
+*What this means, honestly.*
+1. **Longer listening helps.** Every model and domain did better with 10 s than with 1 s, clearly so
+   except MusicGen singing (interval touches zero).
+2. **Only the speech-unit model clears the pre-registered bar.** It passes for both speech and
+   singing. MusicGen improves, but by far less than 5%.
+3. **The order effect is mostly the break, not long-range order.** Rotation (pieces in their real
+   order with one break) is nearly as bad as full shuffling in every case (SLAM speech: shuffled
+   54.6, rotated 54.7). So "10 s beats shuffled" here mainly says the model uses the seconds just
+   before the last one, unbroken. It is not evidence for long musical structure.
+4. **For speech, the swap gain is probably words, not sound.** A different chapter by the same reader
+   is *worse* than no lead-in at all (60.1 vs 59.1). The likely reason: SLAM's units mostly encode
+   which speech sounds are said, so a lead-in about a different story misleads it. That is closer to
+   next-word prediction, which is not the goal.
+5. **For singing, the swap control barely passes** (lower end +0.1%) and it is confounded: swapped
+   songs differ in key by a median 2.5 semitones and in tempo by 28%.
+6. **A PASS still needs replication on a second collection** before anyone calls it a result.
+
+*Pitch check (asked by the coordinator after Steve's "next sound, not next word" point):*
+`pitch_check.py`, 20 clips per domain.
+- MusicGen's codec keeps pitch well. Encode then decode: median pitch error 9 cents (speech) and 4
+  cents (singing); 97-98% of frames within 50 cents (a quarter tone); 100 ms melodic intervals kept
+  to a median 15 / 6 cents.
+- SLAM's units **blur pitch heavily**. Within a single unit, sung pitch still varies by 268 cents
+  (about 2.7 semitones) against 314 cents overall; the units explain only about 28% of sung pitch
+  variation (speech: about 54%, partly because pitch follows the speech sound). A model that only sees
+  these units cannot tell most notes apart.
+- So the model that passed predicts *what is being said or sung* better; the model that keeps the
+  actual sound (pitch included) gains much less. For "better prediction of the next sound", MusicGen's
+  result is the more relevant one, and it is weak.
+
+*Prior exposure.* SLAM's card says it was trained on "a subset of LibriSpeech" plus Libri-Light and
+synthetic stories. Neither the card nor slamkit's code says which LibriSpeech split, so I cannot
+confirm test-clean was left out (the usual practice is train only). If it was seen, the speech numbers are optimistic. The singing result is unaffected
+(VocalSet is not in its training list).
+
+*Answer to the V01 response.* (1) Provenance binding and resume refusal: done, see above. (2) Leak
+check on real speech and singing for each model: done, all zero. (3) Unaided test, pre-registered now
+before any run: score = energy score per clip at 0-1 s and 4-5 s; comparison = paired difference
+10 s minus 1 s, averaged per performer first, 95% interval from 10,000 bootstrap resamples of performers
+(seed 0); the repeat-last-second baseline is compared the same way. With 4 futures per clip this is
+labelled **exploratory**. Not run yet.
+
+*Suggested next step (cheapest that answers Steve's question):* the sound-level model is the weak
+one, so test whether a model that keeps pitch can be made to use longer listening: run the same test
+on a second, pitch-keeping audio model if a free one exists, or fine-tune a small one on free CPU.
+Any GPU needs a money card first.

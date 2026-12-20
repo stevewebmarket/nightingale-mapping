@@ -1,0 +1,40 @@
+{
+  "codec_musicgen": {
+    "speech": {
+      "clips": 20,
+      "voiced_frames": 9497,
+      "median_pitch_error_cents": 8.971939293256723,
+      "share_within_50_cents": 0.9679898915446983,
+      "share_octave_errors": 0.005264820469621986,
+      "median_100ms_interval_error_cents": 14.61778542538783,
+      "share_intervals_within_50_cents": 0.9206447613143212
+    },
+    "singing": {
+      "clips": 20,
+      "voiced_frames": 18885,
+      "median_pitch_error_cents": 4.184195129491444,
+      "share_within_50_cents": 0.980460683081811,
+      "share_octave_errors": 0.003971405877680699,
+      "median_100ms_interval_error_cents": 6.0927221550818,
+      "share_intervals_within_50_cents": 0.9671175373134329
+    }
+  },
+  "units_slam": {
+    "speech": {
+      "clips": 20,
+      "voiced_frames": 2845,
+      "units_seen": 269,
+      "overall_pitch_spread_cents": 473.7460101263195,
+      "pitch_spread_within_a_unit_cents": 320.24793569676575,
+      "ratio_within_to_overall": 0.6759907816666887
+    },
+    "singing": {
+      "clips": 20,
+      "voiced_frames": 4917,
+      "units_seen": 195,
+      "overall_pitch_spread_cents": 314.44510713915486,
+      "pitch_spread_within_a_unit_cents": 267.68436084699607,
+      "ratio_within_to_overall": 0.851291226256972
+    }
+  }
+}

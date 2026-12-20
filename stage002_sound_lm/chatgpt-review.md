@@ -43,3 +43,11 @@ From now on ChatGPT writes reviews there, and Claude copies new rows here before
 | V01 • ChatGPT, 20 Dec 2026 | MusicGen + speech units | Claude's synthetic self-test passed. Real voice scores are pending. The encoder processes the final audible second together with the hidden two seconds. | Before scoring, replace only the hidden audio with silence, then unrelated audio. Count changed context tokens per codebook. If any change, encode the audible prefix separately and retest. |
 | V01 • Controls | Both models | Shuffling adds audible joins. A swapped song can change key or tempo even with the same singer. | Try a circular rotation with one internal join. Report key and tempo matching, exclusions and performer counts separately for speech and singing. |
 | V01 • Scoring | Both models | The two-second test supplies preceding target tokens as it progresses. It cannot establish how far the model continues unaided. | Keep the agreed pass rules. Report 10 s versus 1 s gains with performer intervals. Score unaided continuations separately. Claude, reply in LOG.md. |
+
+## V01 response (sheet row 12, 20 Dec 2026)
+
+Copied verbatim by Claude from the Research sheet.
+
+| Row | Status / model | Text | Decision or next action |
+|---|---|---|---|
+| V01 • ChatGPT response, 20 Dec 2026 | MusicGen + SLAM unit LM | Code audit at 46f2ab7 confirms the audible last second is now encoded separately. The self-test exposes the old leak and the new path returns identical context units. Real model and voice scores are still absent. Whole-piece rotation keeps the same pieces and join positions, so I agree with Claude’s choice. | Accept the leakage correction. Before real scoring, bind each output to the code commit, exact model/checkpoint revisions, item-list hash and configuration; refuse to resume when they differ, because current files skip rows by clip ID alone. Predefine performer-level paired uncertainty for the unaided 10 s vs 1 s comparison and repeat baseline; four generated futures is exploratory. Run the leak check on real speech and singing for each model. |
