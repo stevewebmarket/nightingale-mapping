@@ -292,3 +292,35 @@ labelled **exploratory**. Not run yet.
 one, so test whether a model that keeps pitch can be made to use longer listening: run the same test
 on a second, pitch-keeping audio model if a free one exists, or fine-tune a small one on free CPU.
 Any GPU needs a money card first.
+
+**21 Dec 2026, 00:50 Madrid. Next test: the horizon curve. Rules fixed before any score.**
+
+Steve's direction: find the prediction span that is near-perfect, then lengthen it until it clearly
+fails, improve the model there, and lengthen again, keeping the ratio of lead-in to predicted span
+roughly constant. Step 1 is measurement only (this entry). Training comes after, and only on free CPU
+unless a money card is approved.
+
+- Code: `listen_test/horizon.py`. Clips: the first kept clip of every performer (37 speakers, 20 singers).
+  Lead-ins come from the real, unspliced recording just before the cut. The 2 s after the cut are
+  hidden and never fed back.
+- Predictors: MusicGen-small generating 4 futures on its own after hearing **0.1, 1, 3 or 10 s**
+  (30 s would need longer recordings than these collections have, so it waits). Baselines: linear
+  prediction (order 32, fitted on the last 64 ms), repeat-the-last-pitch-period, and hold-the-last-sound
+  (features only). Reference, not a competitor: the true target passed through MusicGen's codec (the
+  best MusicGen could ever score).
+- Model point forecast: mean waveform of the 4 futures (for waveform accuracy), mean log-mel
+  (spectrum), median pitch over futures voiced in at least half (pitch). Each future scored on its own
+  is also saved, labelled exploratory.
+- Horizons (ms after the cut): 0-1, 1-10, 10-50, 50-100, 100-250, 250-500, 500-1000, 1000-2000.
+- Metrics per horizon: waveform signal-to-error ratio in dB (higher better), mean absolute log-mel
+  error (the sound's spectrum; lower better; **primary**), median pitch error in cents (lower better).
+- "Near-perfect" = waveform signal-to-error of at least 20 dB (error energy 1% of the signal).
+- "Clearly beats" = model (10 s heard) better than the best baseline for that horizon, averaged per
+  performer, with the 95% bootstrap lower bound above zero (10,000 resamples, seed 0) **and** at least
+  5% better (1 dB for waveform).
+- **Headline number:** the longest horizon at which the model clearly beats the best baseline, per
+  metric, per domain. The goal of later steps is to push it up.
+- **Lead-in question (Steve: "what run-up does it depend on?"):** for each horizon, the shortest
+  lead-in after which every further step up (0.1 -> 1 -> 3 -> 10 s) no longer helps with a lower bound
+  above zero. Reported as a lead-in : horizon ratio.
+- Cost check on one clip: about 2 minutes per clip on 4 CPU cores, so about 2 hours for all 57.
