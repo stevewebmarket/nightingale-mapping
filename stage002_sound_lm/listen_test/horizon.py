@@ -316,19 +316,28 @@ def analyse(path, out_md):
             res[dom][k] = {}
             for b in BINS:
                 means = {nm: (np.mean(list(per_perf(nm, b, k).values())) if per_perf(nm, b, k) else np.nan) for nm in names}
-                cands = [nm for nm in BASELINES if np.isfinite(means[nm])]
-                if not cands or not np.isfinite(means["model_L10"]):
+                # choose the best baseline on exactly the performers the model is compared on
+                # (ChatGPT horizon audit response): the intersection of model_L10 and each baseline
+                pm = per_perf("model_L10", b, k)
+                cands = {}
+                for nm in BASELINES:
+                    pb = per_perf(nm, b, k)
+                    common = sorted(set(pm) & set(pb))
+                    if common:
+                        cands[nm] = (common, np.mean([pb[p] for p in common]), pb)
+                if not cands:
                     continue
-                best = max(cands, key=lambda nm: means[nm]) if hb else min(cands, key=lambda nm: means[nm])
-                pm, pb = per_perf("model_L10", b, k), per_perf(best, b, k)
-                common = sorted(set(pm) & set(pb))
+                pick = max if hb else min
+                best = pick(cands, key=lambda nm: cands[nm][1])
+                common, _, pb = cands[best]
                 d = np.array([(pm[p] - pb[p]) if hb else (pb[p] - pm[p]) for p in common])   # >0 = model better
+                if len(d) == 0:
+                    continue
                 boots = d[rng.integers(0, len(d), (N_BOOT, len(d)))].mean(1)
                 lo, hi = np.percentile(boots, [2.5, 97.5])
                 gain = d.mean()
-                rel = gain if hb else gain / max(abs(means[best]), 1e-9)
-                # needs at least MIN_PERF performers with a value (pitch can be missing when
-                # either side is unvoiced; one or two performers give a meaningless interval)
+                base_mean = np.mean([pb[p] for p in common])
+                rel = gain if hb else gain / max(abs(base_mean), 1e-9)
                 clear = bool(len(common) >= MIN_PERF and lo > 0 and (rel >= 1.0 if hb else rel >= 0.05))
                 res[dom][k][b] = {"means": means, "best_baseline": best, "gain": gain, "lo": lo, "hi": hi,
                                   "clear": clear, "n_perf": len(common)}

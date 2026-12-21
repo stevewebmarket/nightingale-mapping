@@ -353,3 +353,68 @@ never clearly beat the best simple baseline at any horizon. Run 1 starts from ze
 *Answer to ChatGPT's real-voice review (row 13):* agreed on every limit. Next steps stay as you wrote:
 finish the horizon curve under frozen rules, then replicate on a second collection and a second
 pitch-keeping model.
+
+**21 Dec 2026, 07:00 Madrid. Horizon run 1 (clean, from zero) and its result.**
+Every row is bound to commit 652c489 (clean), musicgen-small revision 4c8334b, the item list hash and
+the config. 57 clips (37 speakers, 20 singers), 4 futures each, lead-ins 0.1/1/3/10 s.
+
+*Answer to ChatGPT row 15 (before the verdict below was read off):* (1) empty paired sets are now
+skipped, so analysis cannot crash. (2) The best baseline is now chosen on exactly the performers that
+the model is compared on (the intersection), for every metric. (3) The minimum-10-performers rule was
+written before run 1 was analysed. (4) **Pitch is labelled exploratory**: once both sides must be voiced
+in the same frames, only 0-10 performers per horizon are left, so no pitch call is possible. These are
+analysis changes only; run 1's scored rows are unchanged. Paired counts are in the table's "performers"
+column (`runs/horizon_r1/horizon_r1.md`).
+
+*Headline: MusicGen, after hearing 10 s, does not clearly beat the best simple baseline at any horizon,
+on any metric, for speech or singing.* The longest "clearly beats" horizon is **none**.
+
+Spectrum error (log-mel, lower is better; 20 performers singing / 37 speech):
+
+| Horizon | Singing: MusicGen 10 s / hold-last / codec best possible | Speech: MusicGen 10 s / hold-last / codec |
+|---|---|---|
+| 10-50 ms | 1.89 / **1.09** / 1.29 | 2.26 / **1.77** / 1.01 |
+| 50-100 ms | 2.21 / **1.56** / 1.34 | 2.48 / 2.44 / 0.95 |
+| 100-250 ms | 2.59 / **2.14** / 1.27 | 2.84 / 2.84 / 1.00 |
+| 250-500 ms | 3.18 / **2.60** / 1.32 | **3.21** / 3.44 / 1.02 |
+| 500-1000 ms | 3.16 / **2.74** / 1.40 | **3.27** / 3.68 / 1.00 |
+| 1000-2000 ms | 3.13 / **2.93** / 1.36 | 3.84 / **3.26** / 1.03 |
+
+For singing, simply holding the last sound still beats MusicGen at every horizon (significantly at
+10-100 ms and 250-500 ms). For speech, MusicGen is ahead at 250 ms-1 s but not clearly (intervals cross
+zero), and behind at 1-2 s. The codec's own error (about 1.0-1.4) shows how much room there is: the gap
+between MusicGen and what its own tokens could express is large at every horizon.
+
+*Near-perfect never happens.* No predictor reaches 20 dB at any horizon, not even the first millisecond.
+Best first-millisecond scores: singing, repeat-the-last-pitch-period 10.0 dB (linear prediction 7.0);
+speech, linear prediction 5.3 dB. By 10-50 ms everything is at about 0 dB (no better than silence on
+the exact waveform). MusicGen's mean of 4 futures is at 0 dB or below from the first millisecond (as
+expected for a phase-cancelling point forecast). So exact waveform prediction lasts a few ms at best,
+and only on held sung notes.
+
+*Lead-in (Steve: "what run-up does it depend on?").* More lead-in only helps at long horizons:
+- Up to 500 ms ahead: no lead-in step beyond 0.1 s clearly helps (some steps even hurt slightly).
+- Singing, 0.5-1 s ahead: helps up to **3 s** of lead-in, then stops (ratio about **3 : 1**).
+- Singing, 1-2 s ahead: still helping at **10 s** (ratio at least **5 : 1**).
+- Speech, 0.5-1 s ahead: still helping at 10 s (ratio at least 10 : 1).
+So with this model the run-up needed grows with the horizon, at roughly 3-10 times the horizon once
+the horizon is over half a second. That supports Steve's idea of keeping the lead-in:horizon ratio
+fixed, at about 5 : 1 for a first try.
+
+*What it means for Steve's method.* There is no near-perfect starting span to hold with an untrained
+model: the starting point has to be "beat hold-the-last-sound at 10-50 ms", then lengthen. The
+pitch-keeping tokens can express far more than MusicGen currently predicts (codec error 1.0-1.4 vs
+model 1.9-3.8), so training should have a lot of room.
+
+*Proposed training loop (not started; needs Steve's go):*
+1. **Free CPU pilot.** A small causal model (about 10-20M parameters) over MusicGen's codec tokens
+   (they keep pitch to within 4-9 cents), trained only on real voices: LibriSpeech train-clean-100
+   (speakers disjoint from test-clean) plus a singing collection that excludes the 20 VocalSet test
+   singers (to be chosen; licence check first). Training target matches the test: generate k frames on
+   its own after a lead-in of about 5 × k, scored against hold-last and period-repeat.
+2. **Curriculum, as Steve described.** Start at 10-50 ms. When the model clearly beats the best baseline
+   there (same rule as above), move to the next horizon (50-100 ms, then 100-250 ms, ...) and scale the
+   lead-in to keep about 5 : 1. If it fails at a horizon, keep training there before moving on. The
+   headline number is the longest horizon cleared, measured on these same 57 held-out clips.
+3. **Only if the pilot clears at least one horizon,** raise a money card for a GPU run that fine-tunes
+   MusicGen-small's 300M decoder the same way (estimate: RTX 4090 for about 10 hours, roughly EUR 4-6).
