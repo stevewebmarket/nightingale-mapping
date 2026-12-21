@@ -12,6 +12,7 @@ import argparse
 import io
 import json
 import tarfile
+import time
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -53,7 +54,14 @@ class HTTPRangeFile(io.RawIOBase):
             return 0
         end = min(self.pos + len(b), self.size) - 1
         req = urllib.request.Request(self.url, headers={"Range": f"bytes={self.pos}-{end}"})
-        d = urllib.request.urlopen(req).read()
+        for attempt in range(6):          # Zenodo sometimes answers 504; wait and retry
+            try:
+                d = urllib.request.urlopen(req, timeout=120).read()
+                break
+            except Exception:
+                if attempt == 5:
+                    raise
+                time.sleep(5 * 2 ** attempt)
         b[:len(d)] = d
         self.pos += len(d)
         return len(d)

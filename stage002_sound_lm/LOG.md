@@ -418,3 +418,35 @@ model 1.9-3.8), so training should have a lot of room.
    headline number is the longest horizon cleared, measured on these same 57 held-out clips.
 3. **Only if the pilot clears at least one horizon,** raise a money card for a GPU run that fine-tunes
    MusicGen-small's 300M decoder the same way (estimate: RTX 4090 for about 10 hours, roughly EUR 4-6).
+
+**21 Dec 2026, 19:20 Madrid. Training pilot: rules fixed before any training.** Steve said yes to the
+free-CPU pilot of his horizon curriculum. Code: `pilot/encode_codes.py`, `pilot/train_pilot.py`.
+
+- **Tokens:** MusicGen's codec (EnCodec 32 kHz, 4 codebooks, 50 frames a second), which keeps pitch to
+  within 4-9 cents. The model only ever sees and predicts these tokens; predictions are decoded back
+  to sound and scored exactly like the horizon curve (future-only log-mel windows).
+- **Training voices (no test clip is ever trained on):**
+  - speech: LibriSpeech dev-clean + dev-other, 73 speakers, none in test-clean. 65 speakers (9.4 h)
+    train, 8 speakers held out for validation;
+  - singing: VocalSet *exercises* (arpeggios, scales, long tones; straight and vibrato), never the song
+    excerpts used in the test. Honest limit: VocalSet has only 20 singers and all 20 are in the test,
+    so the singing test is "unheard songs by mostly already-heard voices". 4 singers' exercises are held
+    out for validation only.
+- **Model:** a small causal transformer over frames (9.1M parameters; 6 layers, width 256), trained from
+  scratch, no other data.
+- **Curriculum (Steve's method):** spans 50, 100, 250, 500, 1000, 2000 ms; lead-in = 5 × span, at most
+  10 s. Each training step mixes ordinary next-frame learning with "rollout" learning (the model
+  generates the span itself, then learns to predict the true frames from its own guesses). Every 500
+  steps it is checked on the validation clips (30 speech, up to 30 singing). It moves to the next span
+  when it clearly beats "hold the last sound" there on either domain (lower bound above zero and at
+  least 5% better; clips as groups). A span not cleared within 4,000 steps ends the curriculum.
+  Batch 16 (8 for spans of 1 s and more, to fit memory), AdamW 3e-4. Wall-clock cap 10 hours of CPU.
+- **Test, once, at the end:** the final model on the same 57 held-out clips as the horizon curve (one per
+  speaker and singer), every span, lead-in 5 × span, 4 futures, mean log-mel; versus hold-last, with the
+  pre-registered rule (at least 10 performers, lower bound above zero, at least 5% better).
+- **Headline:** the longest span at which the trained model clearly beats hold-last on the test. For
+  comparison, untrained MusicGen's was "none".
+- Note before starting: on singing at 10-50 ms even the codec's own reconstruction (1.29) is worse than
+  holding the last sound (1.09), so no token model can win that span on singing; it can on speech
+  (codec 1.01 vs hold 1.77).
+- GPU money card only if the pilot clears at least one span.
