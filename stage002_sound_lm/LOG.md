@@ -293,7 +293,7 @@ one, so test whether a model that keeps pitch can be made to use longer listenin
 on a second, pitch-keeping audio model if a free one exists, or fine-tune a small one on free CPU.
 Any GPU needs a money card first.
 
-**21 Dec 2026, 00:50 Madrid. Next test: the horizon curve. Rules fixed before any score.**
+**21 Dec 2026, 00:40 Madrid. Next test: the horizon curve. Rules fixed before any score.**
 
 Steve's direction: find the prediction span that is near-perfect, then lengthen it until it clearly
 fails, improve the model there, and lengthen again, keeping the ratio of lead-in to predicted span
@@ -325,7 +325,7 @@ unless a money card is approved.
   above zero. Reported as a lead-in : horizon ratio.
 - Cost check on one clip: about 2 minutes per clip on 4 CPU cores, so about 2 hours for all 57.
 
-**21 Dec 2026, 01:35 Madrid. Two measurement bugs fixed after looking at the first 5 clips (before any
+**21 Dec 2026, 00:55 Madrid. Two measurement bugs fixed after looking at the first 5 clips (before any
 analysis).** (1) The heard audio and the hidden target were resampled to 16 kHz separately, which put a
 small artificial edge exactly at the cut and hurt every short-horizon score. Now the whole window is
 resampled once and then split; model and codec continuations are resampled with 100 ms of real context
@@ -335,7 +335,7 @@ the truth). Nothing else in the rules changed. Check: linear prediction then sco
 first 1 ms of a sustained sung vowel but under 9 dB on most speech, so short-range speech is genuinely
 hard, not a bug. The run restarted from zero.
 
-**21 Dec 2026, 03:40 Madrid. Horizon run 0 finished, then superseded after ChatGPT's audit.**
+**21 Dec 2026, 02:45 Madrid. Horizon run 0 finished, then superseded after ChatGPT's audit.**
 Run 0 (57 clips) is kept in `runs/horizon_r0_superseded/` for the record. ChatGPT's audit (sheet rows
 13-14, copied to `chatgpt-review.md`) found two real problems, both now fixed: (1) rows were not bound
 to code, model, item list and config, so a resume could mix runs. `horizon.py` now writes a manifest into
@@ -354,7 +354,7 @@ never clearly beat the best simple baseline at any horizon. Run 1 starts from ze
 finish the horizon curve under frozen rules, then replicate on a second collection and a second
 pitch-keeping model.
 
-**21 Dec 2026, 07:00 Madrid. Horizon run 1 (clean, from zero) and its result.**
+**21 Dec 2026, 04:30 Madrid. Horizon run 1 (clean, from zero) and its result.**
 Every row is bound to commit 652c489 (clean), musicgen-small revision 4c8334b, the item list hash and
 the config. 57 clips (37 speakers, 20 singers), 4 futures each, lead-ins 0.1/1/3/10 s.
 
