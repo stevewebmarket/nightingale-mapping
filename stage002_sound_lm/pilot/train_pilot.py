@@ -231,6 +231,7 @@ def verdict(rows, by="performer"):
 
 
 def val_clips(val_list, span_ms, per_domain=30):
+    per_domain = 2 if MAX_STEPS < 10 else per_domain
     """Fixed validation clips for a span: from held-out training-side files, cut 0.5 s after the
     lead-in, needing the span + 0.1 s after the cut."""
     need = lead_s(span_ms) + span_ms / 1000 + 0.6
@@ -267,7 +268,8 @@ def test_clips(items_path):
 def evaluate_test(model, codec, items_path, span_ms):
     rows = []
     for j, it in enumerate(test_clips(items_path)):
-        w = cut_s(load_mono(it.source, codec.sr), codec.sr, it.start_s, NEED_S)
+        src = Path(it.source) if Path(it.source).is_absolute() else HERE.parent / "listen_test" / it.source
+        w = cut_s(load_mono(src, codec.sr), codec.sr, it.start_s, NEED_S)
         cut32 = int(round((EARLY_S + LAST_S) * codec.sr))
         r = eval_clip(model, codec, w, cut32, span_ms, 1000 + j)
         rows.append({"domain": it.domain, "performer": it.performer, "item_id": it.item_id, **r})
@@ -341,4 +343,10 @@ if __name__ == "__main__":
     ap.add_argument("--items", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--threads", type=int, default=4)
-    main(ap.parse_args())
+    ap.add_argument("--smoke", action="store_true", help="plumbing check: 2 spans, few steps, 2 clips")
+    a = ap.parse_args()
+    if a.smoke:
+        SPANS_MS, MAX_STEPS, CHUNK = (50, 100), 4, 2
+        _tc = test_clips
+        test_clips = lambda p: _tc(p)[:2]
+    main(a)
