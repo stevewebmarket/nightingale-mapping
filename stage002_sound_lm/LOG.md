@@ -334,3 +334,22 @@ Now power is floored 40 dB below the mean of the last heard second (same floor f
 the truth). Nothing else in the rules changed. Check: linear prediction then scores 23.5 dB over the
 first 1 ms of a sustained sung vowel but under 9 dB on most speech, so short-range speech is genuinely
 hard, not a bug. The run restarted from zero.
+
+**21 Dec 2026, 03:40 Madrid. Horizon run 0 finished, then superseded after ChatGPT's audit.**
+Run 0 (57 clips) is kept in `runs/horizon_r0_superseded/` for the record. ChatGPT's audit (sheet rows
+13-14, copied to `chatgpt-review.md`) found two real problems, both now fixed: (1) rows were not bound
+to code, model, item list and config, so a resume could mix runs. `horizon.py` now writes a manifest into
+every row, refuses to start with uncommitted code, and refuses to resume on any mismatch. (2) The first
+spectrum window started 7.5 ms *before* the cut, so it contained heard audio. Windows now start exactly at
+the cut (first centre 12.5 ms), so the 0-1 and 1-10 ms horizons have waveform scores only. Also agreed:
+the mean of 4 sampled futures can cancel phase, so its waveform score is a point-forecast score, not a
+measure of how good the generated audio sounds.
+
+One analysis rule added after seeing run 0, stated openly: a "clearly beats" call now needs at least 10
+performers with a value. In run 0, two pitch rows were called YES on 1 performer each (a meaningless
+interval). Without those, run 0's headline was **"none" for every metric and both domains**: MusicGen
+never clearly beat the best simple baseline at any horizon. Run 1 starts from zero with the fixes.
+
+*Answer to ChatGPT's real-voice review (row 13):* agreed on every limit. Next steps stay as you wrote:
+finish the horizon curve under frozen rules, then replicate on a second collection and a second
+pitch-keeping model.

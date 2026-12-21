@@ -53,6 +53,7 @@ HOP, WIN = 160, 400           # 10 ms hop, 25 ms window at 16 kHz
 N_BOOT, SEED = 10_000, 0
 LEADINS = (0.1, 1.0, 3.0, 10.0)   # seconds heard before the cut (30 s needs longer recordings)
 NEAR_PERFECT_DB = 20.0        # error energy 1% of the signal
+MIN_PERF = 10                 # fewest performers for a "clearly beats" call (added after run 1, see LOG.md)
 
 
 def rs(x, a, b):
@@ -92,10 +93,10 @@ MEL_FLOOR = 1e-4   # power floor, relative to the mean mel power of the last hea
 
 
 def frames_after_cut(full: np.ndarray, cut: int, ref: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
-    """log-mel and pitch for 10 ms frames whose centres are at cut+5 ms, cut+15 ms, ...
-    `full` = heard context + continuation, so the first frames straddle the cut the same
-    way for every predictor."""
-    start = cut + 80 - WIN // 2      # first centre at cut + 5 ms
+    """log-mel and pitch for 25 ms windows every 10 ms starting exactly at the cut, so no
+    window contains heard audio (ChatGPT horizon audit). Centres at 12.5, 22.5, ... ms; the
+    0-1 and 1-10 ms bins therefore have waveform scores only."""
+    start = cut                      # first window covers cut..cut+25 ms (future only), centre 12.5 ms
     seg = full[start:]
     m = log_mel(seg, SR)             # (64, frames), 25 ms windows every 10 ms
     # Floor near-silence at -40 dB below the last heard second, so silent frames cannot
@@ -109,7 +110,7 @@ def frames_after_cut(full: np.ndarray, cut: int, ref: np.ndarray | None = None) 
 
 
 def centre_ms(k: int) -> float:
-    return 5.0 + 10.0 * k
+    return 12.5 + 10.0 * k
 
 
 def bin_of(ms: float) -> str | None:
@@ -177,6 +178,31 @@ class Futures:
         return y[0, 0].numpy()[:len(x32)]
 
 
+def manifest(items_path, n, fut) -> dict:
+    """Bind every row to what produced it (ChatGPT horizon audit); a resume must match."""
+    import hashlib
+    import subprocess
+    here = Path(__file__).parent
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=here, capture_output=True, text=True).stdout.strip()
+    return {"code_commit": git("rev-parse", "HEAD"),
+            "code_dirty": bool(git("status", "--porcelain", "--untracked-files=no", "--", ".")),
+            "musicgen_revision": getattr(fut.model.config, "_commit_hash", None) or _snapshot("facebook/musicgen-small"),
+            "items_sha256": hashlib.sha256(Path(items_path).read_bytes()).hexdigest()[:16],
+            "config": {"n": n, "leadins": LEADINS, "edges_ms": EDGES_MS, "lpc": [LPC_ORDER, LPC_FIT_S],
+                       "mel_floor": MEL_FLOOR, "hop_win": [HOP, WIN], "guidance": 1.0, "seed": fut.seed}}
+
+
+def _snapshot(repo):
+    try:
+        from huggingface_hub import scan_cache_dir
+        for r in scan_cache_dir().repos:
+            if r.repo_id == repo:
+                return sorted(rv.commit_hash for rv in r.revisions)[0]
+    except Exception:
+        return None
+
+
 def run(items_path, out_path, n, limit):
     items = [i for i in load_items(items_path) if not i.excluded]
     seen, picks = set(), []
@@ -186,8 +212,17 @@ def run(items_path, out_path, n, limit):
             picks.append(i)
     picks = picks[:limit]
     out = Path(out_path)
-    done = {json.loads(l)["item_id"] for l in out.read_text().splitlines()} if out.exists() else set()
     fut = Futures(n)
+    info = manifest(items_path, n, fut)
+    if info["code_dirty"]:
+        raise SystemExit("commit the code first: rows must be bound to a commit")
+    done = set()
+    if out.exists():
+        for l in out.read_text().splitlines():
+            r = json.loads(l)
+            if r.get("run") != info:
+                raise SystemExit(f"{out} was made by a different run; start a new file.\n old {r.get('run')}\n new {info}")
+            done.add(r["item_id"])
     with out.open("a") as fh:
         for j, it in enumerate(picks):
             if it.item_id in done:
@@ -206,7 +241,7 @@ def run(items_path, out_path, n, limit):
                 y = rs(np.concatenate([tail32, cont32]), fut.sr, SR)
                 return y[SR // 10:SR // 10 + ntar]
             mel_t, f0_t = frames_after_cut(np.concatenate([ctx10, truth]), cut)
-            row = {"item_id": it.item_id, "domain": it.domain, "performer": it.performer, "n": n, "scores": {}}
+            row = {"item_id": it.item_id, "domain": it.domain, "performer": it.performer, "n": n, "run": info, "scores": {}}
 
             def add(name, wav=None, mel=None, f0=None):
                 row["scores"][name] = score_one(truth, wav, ctx10, mel_t, f0_t, mel, f0)
@@ -219,7 +254,7 @@ def run(items_path, out_path, n, limit):
                 add(name, w, m, f)
             # hold: repeat the last heard log-mel frame and the last voiced pitch
             m_ctx, f_ctx = frames_after_cut(ctx10, cut - int(0.1 * SR), ref=ctx10[-SR:])   # last 100 ms
-            last_mel = m_ctx[:, -3]                                         # centred 25 ms before the cut
+            last_mel = m_ctx[:, -1]                                         # last full window before the cut
             fv = f_ctx[np.isfinite(f_ctx)]
             add("hold", None, np.repeat(last_mel[:, None], mel_t.shape[1], 1),
                 np.full(len(f0_t), fv[-1] if len(fv) else np.nan))
@@ -276,8 +311,8 @@ def analyse(path, out_md):
         for k in ("snr_db", "mel", "cents"):
             hb = HIGHER_BETTER[k]
             names = [f"model_L{L:g}" for L in LEADINS] + ["lpc", "period", "hold", "codec_ceiling"]
-            md += [f"### {k}", "", "| horizon | " + " | ".join(names) + " | best baseline | model_L10 vs it (95% CI) | clearly beats? |",
-                   "|" + "---|" * (len(names) + 4)]
+            md += [f"### {k}", "", "| horizon | " + " | ".join(names) + " | best baseline | model_L10 vs it (95% CI) | performers | clearly beats? |",
+                   "|" + "---|" * (len(names) + 5)]
             res[dom][k] = {}
             for b in BINS:
                 means = {nm: (np.mean(list(per_perf(nm, b, k).values())) if per_perf(nm, b, k) else np.nan) for nm in names}
@@ -292,12 +327,14 @@ def analyse(path, out_md):
                 lo, hi = np.percentile(boots, [2.5, 97.5])
                 gain = d.mean()
                 rel = gain if hb else gain / max(abs(means[best]), 1e-9)
-                clear = bool(lo > 0 and (rel >= 1.0 if hb else rel >= 0.05))
+                # needs at least MIN_PERF performers with a value (pitch can be missing when
+                # either side is unvoiced; one or two performers give a meaningless interval)
+                clear = bool(len(common) >= MIN_PERF and lo > 0 and (rel >= 1.0 if hb else rel >= 0.05))
                 res[dom][k][b] = {"means": means, "best_baseline": best, "gain": gain, "lo": lo, "hi": hi,
                                   "clear": clear, "n_perf": len(common)}
                 unit = " dB" if hb else ""
                 md.append(f"| {b} | " + " | ".join(f"{means[nm]:.2f}" for nm in names) +
-                          f" | {best} | {gain:+.2f}{unit} ({lo:+.2f} to {hi:+.2f}) | {'YES' if clear else 'no'} |")
+                          f" | {best} | {gain:+.2f}{unit} ({lo:+.2f} to {hi:+.2f}) | {len(common)} | {'YES' if clear else 'no'} |")
             wins = [b for b in BINS if res[dom][k].get(b, {}).get("clear")]
             res[dom][k]["headline"] = wins[-1] if wins else None
             md += ["", f"**Longest horizon where MusicGen (10 s heard) clearly beats the best simple baseline on {k}: "
