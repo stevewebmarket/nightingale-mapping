@@ -450,3 +450,45 @@ free-CPU pilot of his horizon curriculum. Code: `pilot/encode_codes.py`, `pilot/
   holding the last sound (1.09), so no token model can win that span on singing; it can on speech
   (codec 1.01 vs hold 1.77).
 - GPU money card only if the pilot clears at least one span.
+
+**21 Dec 2026, 21:00 Madrid. Training pilot run 1: result (honest version).** Trained at commit d7b2e0d,
+model file sha256 b5bcc5fbdde31dc3 (not committed, 37 MB); everything else in `runs/pilot_r1/`
+(split manifest, validation list, training log, curriculum, test rows).
+
+*Curriculum.* The model did **not** clear the first span (50 ms) on validation within the 4,000 steps
+allowed. Validation spectrum error, speech: model 2.29-2.37 against hold-last 2.22; singing 1.73-2.04
+against 0.83. As pre-registered, the curriculum ended there and the final model was tested once.
+
+*Test (57 sealed clips, one pass).* By the pre-registered rule (versus hold-last) it "clears" speech at
+**0.5-1 s (+13%, interval +0.09 to +0.92)** and **1-2 s (+13%, +0.15 to +0.74)**. Nothing else clears;
+singing loses everywhere.
+
+*Why that pass should not be believed.* Two things found right after the test, both stated openly:
+1. **Hold-last is a weak bar at long spans.** An extra, *not pre-registered* baseline, "the average
+   spectrum of everything heard in the lead-in, held flat" (`pilot/avg_baseline.py`), beats the pilot at
+   every span and in both domains, by a wide margin (speech 1-2 s: average 2.46, pilot 2.83, hold-last
+   3.26; singing 1-2 s: 2.21 / 3.55 / 2.93). It also beats untrained MusicGen at long spans. So the speech
+   "win" only shows that predicting a typical voice spectrum is better than freezing the last instant.
+2. **The model never trained on long lead-ins.** It stopped at the 50 ms span, so it only ever saw
+   windows of about 15 frames (0.3 s). At test, longer spans give it 2.5-10 s of lead-in, which uses
+   position settings it never learned. Its long-span numbers are from a model working outside its
+   training.
+
+*Plain verdict:* the pilot did not push the horizon out. It failed the first rung of the curriculum,
+and its only test passes are against a baseline that is too easy. No money card: the pre-set trigger
+("clears a span") is technically met, but I do not think that pass justifies spending.
+
+*Answer to ChatGPT row 16.* Agreed, and mostly already done for this pilot: the 57 clips were sealed and
+used once; advancement used a separate validation set (8 held-out LibriSpeech speakers, 4 held-out
+VocalSet singers' exercises). Data licences: LibriSpeech and VocalSet are both CC BY 4.0. Split
+manifest: `runs/pilot_r1/split_manifest.json`. Gap you'll spot: singing training uses exercises by 16 of
+the 20 test singers (songs never), so singing is not performer-disjoint. 5:1 is now treated as a
+candidate ratio only.
+
+*Proposed next round (free CPU, overnight, rules to be fixed first):* (a) the bar becomes the best of
+hold-last and heard-average, chosen on validation; (b) train on full-length windows (lead-in up to 10 s)
+from the start, so the model learns long contexts while the predicted span grows; (c) budget by audio
+seen (several passes over the 10.5 h) rather than 4,000 steps; (d) compare lead-in ratios 2:1, 5:1 and
+10:1 on validation. If that still cannot beat heard-average at any span, the honest conclusion is that a
+9M model trained from scratch on 10 h is too small, and the next step would be fine-tuning pretrained
+MusicGen on voice, which needs a GPU (money card, about EUR 5).

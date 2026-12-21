@@ -1,0 +1,2858 @@
+{
+ "50": {
+  "rows": [
+   {
+    "domain": "speech",
+    "performer": "ls-1089",
+    "item_id": "ls-1089-1089-134686-0018",
+    "bin": "10-50ms",
+    "model": 2.5299183274783394,
+    "hold": 0.8183555985150619
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1188",
+    "item_id": "ls-1188-1188-133604-0002",
+    "bin": "10-50ms",
+    "model": 1.2121406340673397,
+    "hold": 1.3663162475925765
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-121",
+    "item_id": "ls-121-121-123852-0000",
+    "bin": "10-50ms",
+    "model": 2.9001833852609185,
+    "hold": 1.375020997020848
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1221",
+    "item_id": "ls-1221-1221-135766-0001",
+    "bin": "10-50ms",
+    "model": 1.1841121969833455,
+    "hold": 0.8979132528198717
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1284",
+    "item_id": "ls-1284-1284-1180-0019",
+    "bin": "10-50ms",
+    "model": 1.7507933920015564,
+    "hold": 1.138685926142803
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1320",
+    "item_id": "ls-1320-1320-122612-0000",
+    "bin": "10-50ms",
+    "model": 3.542718035015807,
+    "hold": 2.6163277002241117
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1995",
+    "item_id": "ls-1995-1995-1826-0026",
+    "bin": "10-50ms",
+    "model": 3.198851484328837,
+    "hold": 1.8135743935247557
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2094",
+    "item_id": "ls-2094-2094-142345-0000",
+    "bin": "10-50ms",
+    "model": 2.577377402945416,
+    "hold": 2.291531334917062
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2300",
+    "item_id": "ls-2300-2300-131720-0001",
+    "bin": "10-50ms",
+    "model": 1.793522829137914,
+    "hold": 2.0140956633490474
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-237",
+    "item_id": "ls-237-237-126133-0000",
+    "bin": "10-50ms",
+    "model": 2.0673809197606663,
+    "hold": 2.3981726420541256
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-260",
+    "item_id": "ls-260-260-123288-0005",
+    "bin": "10-50ms",
+    "model": 0.19078543221848038,
+    "hold": 0.07485515529699083
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2830",
+    "item_id": "ls-2830-2830-3979-0001",
+    "bin": "10-50ms",
+    "model": 0.9525604155013612,
+    "hold": 0.6396905911605124
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2961",
+    "item_id": "ls-2961-2961-960-0000",
+    "bin": "10-50ms",
+    "model": 1.429396026570544,
+    "hold": 1.3317025904968163
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3570",
+    "item_id": "ls-3570-3570-5694-0003",
+    "bin": "10-50ms",
+    "model": 1.915579059194636,
+    "hold": 1.9016908476166883
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3575",
+    "item_id": "ls-3575-3575-170457-0008",
+    "bin": "10-50ms",
+    "model": 1.6129869843687783,
+    "hold": 0.42896061147367404
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3729",
+    "item_id": "ls-3729-3729-6852-0003",
+    "bin": "10-50ms",
+    "model": 1.7213250938158184,
+    "hold": 1.5855696425793098
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4077",
+    "item_id": "ls-4077-4077-13751-0003",
+    "bin": "10-50ms",
+    "model": 1.2885415014985702,
+    "hold": 1.742268175408495
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4507",
+    "item_id": "ls-4507-4507-16021-0010",
+    "bin": "10-50ms",
+    "model": 1.93335799533231,
+    "hold": 3.2977890575354
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4970",
+    "item_id": "ls-4970-4970-29093-0003",
+    "bin": "10-50ms",
+    "model": 0.14268095768238143,
+    "hold": 0.002923025187618916
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4992",
+    "item_id": "ls-4992-4992-23283-0012",
+    "bin": "10-50ms",
+    "model": 0.5816400175960872,
+    "hold": 0.3312139665081279
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5105",
+    "item_id": "ls-5105-5105-28233-0003",
+    "bin": "10-50ms",
+    "model": 2.52626963281176,
+    "hold": 1.778192983465072
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5142",
+    "item_id": "ls-5142-5142-36377-0008",
+    "bin": "10-50ms",
+    "model": 2.1380259573159774,
+    "hold": 2.211039689571102
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5639",
+    "item_id": "ls-5639-5639-40744-0000",
+    "bin": "10-50ms",
+    "model": 2.6427614120376823,
+    "hold": 3.071462633512036
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5683",
+    "item_id": "ls-5683-5683-32865-0012",
+    "bin": "10-50ms",
+    "model": 2.0026913351502453,
+    "hold": 1.2932123846344814
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-672",
+    "item_id": "ls-672-672-122797-0001",
+    "bin": "10-50ms",
+    "model": 1.699701163747526,
+    "hold": 1.710058409065245
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-6829",
+    "item_id": "ls-6829-6829-68771-0000",
+    "bin": "10-50ms",
+    "model": 2.2951453228847774,
+    "hold": 1.631893743767594
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-6930",
+    "item_id": "ls-6930-6930-75918-0001",
+    "bin": "10-50ms",
+    "model": 2.6323207790663092,
+    "hold": 1.5272982722621917
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7021",
+    "item_id": "ls-7021-7021-79730-0003",
+    "bin": "10-50ms",
+    "model": 3.043152133174628,
+    "hold": 2.5894294476580906
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7127",
+    "item_id": "ls-7127-7127-75946-0000",
+    "bin": "10-50ms",
+    "model": 1.835324083027941,
+    "hold": 2.87248014308034
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7176",
+    "item_id": "ls-7176-7176-88083-0001",
+    "bin": "10-50ms",
+    "model": 1.9945437694353898,
+    "hold": 2.7422443777480905
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7729",
+    "item_id": "ls-7729-7729-102255-0003",
+    "bin": "10-50ms",
+    "model": 1.680292168565874,
+    "hold": 0.5417443388060845
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8224",
+    "item_id": "ls-8224-8224-274381-0000",
+    "bin": "10-50ms",
+    "model": 3.627686697161847,
+    "hold": 3.7438377553068674
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8230",
+    "item_id": "ls-8230-8230-279154-0001",
+    "bin": "10-50ms",
+    "model": 1.9763687679497002,
+    "hold": 2.4868645373561806
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8455",
+    "item_id": "ls-8455-8455-210777-0001",
+    "bin": "10-50ms",
+    "model": 2.9742098228126292,
+    "hold": 1.6807339297379298
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8463",
+    "item_id": "ls-8463-8463-287645-0002",
+    "bin": "10-50ms",
+    "model": 1.7968099952957932,
+    "hold": 1.9185378642025284
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8555",
+    "item_id": "ls-8555-8555-284447-0006",
+    "bin": "10-50ms",
+    "model": 4.161672365934444,
+    "hold": 2.906087522733083
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-908",
+    "item_id": "ls-908-908-157963-0000",
+    "bin": "10-50ms",
+    "model": 2.5284161384812025,
+    "hold": 2.8753640026300786
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f1",
+    "item_id": "vs-f1-f1_row_spoken",
+    "bin": "10-50ms",
+    "model": 1.9039101102856033,
+    "hold": 1.3390736236775873
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f2",
+    "item_id": "vs-f2-f2_row_spoken",
+    "bin": "10-50ms",
+    "model": 1.2812649890177208,
+    "hold": 0.6995417909762804
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f3",
+    "item_id": "vs-f3-f3_caro_straight",
+    "bin": "10-50ms",
+    "model": 1.1949233839155418,
+    "hold": 0.35094355581524744
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f4",
+    "item_id": "vs-f4-f4_caro_straight",
+    "bin": "10-50ms",
+    "model": 4.786840780431226,
+    "hold": 0.9643150936803584
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f5",
+    "item_id": "vs-f5-f5_row_spoken",
+    "bin": "10-50ms",
+    "model": 1.571414972909903,
+    "hold": 1.1553352485953674
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f6",
+    "item_id": "vs-f6-f6_caro_straight",
+    "bin": "10-50ms",
+    "model": 2.8614537089341057,
+    "hold": 1.6528105407081508
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f7",
+    "item_id": "vs-f7-f7_caro_straight",
+    "bin": "10-50ms",
+    "model": 1.5984116692892285,
+    "hold": 0.6875219210723066
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f8",
+    "item_id": "vs-f8-f8_row_spoken",
+    "bin": "10-50ms",
+    "model": 1.567522792267912,
+    "hold": 0.4645475171503938
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f9",
+    "item_id": "vs-f9-f9_row_spoken",
+    "bin": "10-50ms",
+    "model": 2.5118751584305152,
+    "hold": 1.9900578792285282
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m1",
+    "item_id": "vs-m1-m1_row_spoken",
+    "bin": "10-50ms",
+    "model": 1.4405653568198074,
+    "hold": 2.448336815520476
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m10",
+    "item_id": "vs-m10-m10_caro_straight",
+    "bin": "10-50ms",
+    "model": 1.2325004013029797,
+    "hold": 0.45260666447360814
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m11",
+    "item_id": "vs-m11-m11_row_spoken",
+    "bin": "10-50ms",
+    "model": 2.2061754907286013,
+    "hold": 2.314108955108791
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m2",
+    "item_id": "vs-m2-m2_caro_straight",
+    "bin": "10-50ms",
+    "model": 1.8672951914229765,
+    "hold": 1.0782542304780667
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m3",
+    "item_id": "vs-m3-m3_caro_straight",
+    "bin": "10-50ms",
+    "model": 1.8458583576957597,
+    "hold": 2.9523395726195627
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m4",
+    "item_id": "vs-m4-m4_caro_straight",
+    "bin": "10-50ms",
+    "model": 1.6173621333105341,
+    "hold": 0.18840652729664636
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m5",
+    "item_id": "vs-m5-m5_caro_straight",
+    "bin": "10-50ms",
+    "model": 1.7077834164357815,
+    "hold": 0.5812117858145217
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m6",
+    "item_id": "vs-m6-m6_row_spoken",
+    "bin": "10-50ms",
+    "model": 1.3462173347538848,
+    "hold": 0.9795508102776795
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m7",
+    "item_id": "vs-m7-m7_row_spoken",
+    "bin": "10-50ms",
+    "model": 1.214905235671031,
+    "hold": 0.47212885780369906
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m8",
+    "item_id": "vs-m8-m8_row_spoken",
+    "bin": "10-50ms",
+    "model": 0.6597747275532904,
+    "hold": 0.3065126708285595
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m9",
+    "item_id": "vs-m9-m9_caro_straight",
+    "bin": "10-50ms",
+    "model": 1.4094052131156376,
+    "hold": 0.7699484032721885
+   }
+  ],
+  "speech": {
+   "n": 37,
+   "gain": -0.28200281569329566,
+   "lo": -0.5093892730622431,
+   "hi": -0.04581572198052304,
+   "rel": -0.15894225197444523,
+   "clear": false
+  },
+  "singing": {
+   "n": 20,
+   "gain": -0.6988953979947009,
+   "lo": -1.1523328935685382,
+   "hi": -0.30491602111491795,
+   "rel": -0.6397928547223727,
+   "clear": false
+  }
+ },
+ "100": {
+  "rows": [
+   {
+    "domain": "speech",
+    "performer": "ls-1089",
+    "item_id": "ls-1089-1089-134686-0018",
+    "bin": "50-100ms",
+    "model": 2.008740000813315,
+    "hold": 0.8745394514427908
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1188",
+    "item_id": "ls-1188-1188-133604-0002",
+    "bin": "50-100ms",
+    "model": 3.2534934380620912,
+    "hold": 3.6227554603411205
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-121",
+    "item_id": "ls-121-121-123852-0000",
+    "bin": "50-100ms",
+    "model": 2.4041583205834174,
+    "hold": 1.723819670340855
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1221",
+    "item_id": "ls-1221-1221-135766-0001",
+    "bin": "50-100ms",
+    "model": 2.3838540604234653,
+    "hold": 1.5069489493620127
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1284",
+    "item_id": "ls-1284-1284-1180-0019",
+    "bin": "50-100ms",
+    "model": 2.6598390930082862,
+    "hold": 1.9363197116555178
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1320",
+    "item_id": "ls-1320-1320-122612-0000",
+    "bin": "50-100ms",
+    "model": 2.413760565331632,
+    "hold": 2.8408292301126243
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1995",
+    "item_id": "ls-1995-1995-1826-0026",
+    "bin": "50-100ms",
+    "model": 4.5087653439096,
+    "hold": 3.2335668442650713
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2094",
+    "item_id": "ls-2094-2094-142345-0000",
+    "bin": "50-100ms",
+    "model": 1.9104736302496133,
+    "hold": 1.7875328025822506
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2300",
+    "item_id": "ls-2300-2300-131720-0001",
+    "bin": "50-100ms",
+    "model": 2.7587659267874445,
+    "hold": 1.9850927918674963
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-237",
+    "item_id": "ls-237-237-126133-0000",
+    "bin": "50-100ms",
+    "model": 3.8615281385914058,
+    "hold": 2.3201705090046554
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-260",
+    "item_id": "ls-260-260-123288-0005",
+    "bin": "50-100ms",
+    "model": 5.621394386525599,
+    "hold": 0.1260386946075276
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2830",
+    "item_id": "ls-2830-2830-3979-0001",
+    "bin": "50-100ms",
+    "model": 4.216430551788409,
+    "hold": 0.6728475517203731
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2961",
+    "item_id": "ls-2961-2961-960-0000",
+    "bin": "50-100ms",
+    "model": 2.100903829422596,
+    "hold": 1.7935671263089727
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3570",
+    "item_id": "ls-3570-3570-5694-0003",
+    "bin": "50-100ms",
+    "model": 1.6275410125030334,
+    "hold": 2.301115126572084
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3575",
+    "item_id": "ls-3575-3575-170457-0008",
+    "bin": "50-100ms",
+    "model": 1.6776022160618909,
+    "hold": 0.7180895176152593
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3729",
+    "item_id": "ls-3729-3729-6852-0003",
+    "bin": "50-100ms",
+    "model": 2.1238293345425694,
+    "hold": 2.3068325762460273
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4077",
+    "item_id": "ls-4077-4077-13751-0003",
+    "bin": "50-100ms",
+    "model": 2.976452237683149,
+    "hold": 5.016709327050983
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4507",
+    "item_id": "ls-4507-4507-16021-0010",
+    "bin": "50-100ms",
+    "model": 1.9221434700097724,
+    "hold": 2.8214620312925796
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4970",
+    "item_id": "ls-4970-4970-29093-0003",
+    "bin": "50-100ms",
+    "model": 0.7344643748264397,
+    "hold": 0.0032540717495316506
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4992",
+    "item_id": "ls-4992-4992-23283-0012",
+    "bin": "50-100ms",
+    "model": 3.6236502442031693,
+    "hold": 0.3728297836803461
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5105",
+    "item_id": "ls-5105-5105-28233-0003",
+    "bin": "50-100ms",
+    "model": 3.7958292543103687,
+    "hold": 2.8425097629120604
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5142",
+    "item_id": "ls-5142-5142-36377-0008",
+    "bin": "50-100ms",
+    "model": 3.080888059345123,
+    "hold": 5.93741315236109
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5639",
+    "item_id": "ls-5639-5639-40744-0000",
+    "bin": "50-100ms",
+    "model": 2.590928525354503,
+    "hold": 2.713467763128313
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5683",
+    "item_id": "ls-5683-5683-32865-0012",
+    "bin": "50-100ms",
+    "model": 2.9558259716100266,
+    "hold": 2.265147494577654
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-672",
+    "item_id": "ls-672-672-122797-0001",
+    "bin": "50-100ms",
+    "model": 2.972979602587743,
+    "hold": 3.6511172405890804
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-6829",
+    "item_id": "ls-6829-6829-68771-0000",
+    "bin": "50-100ms",
+    "model": 2.200331679204429,
+    "hold": 3.2253203298945294
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-6930",
+    "item_id": "ls-6930-6930-75918-0001",
+    "bin": "50-100ms",
+    "model": 2.206074239231331,
+    "hold": 2.53373248722553
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7021",
+    "item_id": "ls-7021-7021-79730-0003",
+    "bin": "50-100ms",
+    "model": 4.577983681055745,
+    "hold": 3.0311248212025146
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7127",
+    "item_id": "ls-7127-7127-75946-0000",
+    "bin": "50-100ms",
+    "model": 1.806834310184096,
+    "hold": 1.8128908277995983
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7176",
+    "item_id": "ls-7176-7176-88083-0001",
+    "bin": "50-100ms",
+    "model": 2.57473744023312,
+    "hold": 1.911823459891293
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7729",
+    "item_id": "ls-7729-7729-102255-0003",
+    "bin": "50-100ms",
+    "model": 3.696660329613794,
+    "hold": 1.2810899650414913
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8224",
+    "item_id": "ls-8224-8224-274381-0000",
+    "bin": "50-100ms",
+    "model": 3.4852756448462827,
+    "hold": 3.525067941999425
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8230",
+    "item_id": "ls-8230-8230-279154-0001",
+    "bin": "50-100ms",
+    "model": 3.4086011491556136,
+    "hold": 4.160313350170282
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8455",
+    "item_id": "ls-8455-8455-210777-0001",
+    "bin": "50-100ms",
+    "model": 3.502806729368454,
+    "hold": 3.0267633271239234
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8463",
+    "item_id": "ls-8463-8463-287645-0002",
+    "bin": "50-100ms",
+    "model": 1.860136622704563,
+    "hold": 2.007323672216104
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8555",
+    "item_id": "ls-8555-8555-284447-0006",
+    "bin": "50-100ms",
+    "model": 6.360211710539659,
+    "hold": 4.48292030552072
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-908",
+    "item_id": "ls-908-908-157963-0000",
+    "bin": "50-100ms",
+    "model": 3.608160580421006,
+    "hold": 3.874775056356924
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f1",
+    "item_id": "vs-f1-f1_row_spoken",
+    "bin": "50-100ms",
+    "model": 5.023945220338762,
+    "hold": 1.7611807641295187
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f2",
+    "item_id": "vs-f2-f2_row_spoken",
+    "bin": "50-100ms",
+    "model": 1.7048824095822461,
+    "hold": 1.2047710136275298
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f3",
+    "item_id": "vs-f3-f3_caro_straight",
+    "bin": "50-100ms",
+    "model": 2.5303921424577056,
+    "hold": 0.34262696082150984
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f4",
+    "item_id": "vs-f4-f4_caro_straight",
+    "bin": "50-100ms",
+    "model": 2.668214003758589,
+    "hold": 1.250655536180148
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f5",
+    "item_id": "vs-f5-f5_row_spoken",
+    "bin": "50-100ms",
+    "model": 2.0041909779994773,
+    "hold": 1.9683770426418854
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f6",
+    "item_id": "vs-f6-f6_caro_straight",
+    "bin": "50-100ms",
+    "model": 4.551584991143924,
+    "hold": 2.914768324892393
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f7",
+    "item_id": "vs-f7-f7_caro_straight",
+    "bin": "50-100ms",
+    "model": 2.4102885582453375,
+    "hold": 0.7737356867761209
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f8",
+    "item_id": "vs-f8-f8_row_spoken",
+    "bin": "50-100ms",
+    "model": 1.6263120934088053,
+    "hold": 0.855487349507585
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f9",
+    "item_id": "vs-f9-f9_row_spoken",
+    "bin": "50-100ms",
+    "model": 4.347850059744092,
+    "hold": 2.8958079359515425
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m1",
+    "item_id": "vs-m1-m1_row_spoken",
+    "bin": "50-100ms",
+    "model": 2.2691339675637576,
+    "hold": 2.9632600708891497
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m10",
+    "item_id": "vs-m10-m10_caro_straight",
+    "bin": "50-100ms",
+    "model": 1.510915262327241,
+    "hold": 0.6638963773306414
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m11",
+    "item_id": "vs-m11-m11_row_spoken",
+    "bin": "50-100ms",
+    "model": 2.029560935717691,
+    "hold": 2.4134821443842265
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m2",
+    "item_id": "vs-m2-m2_caro_straight",
+    "bin": "50-100ms",
+    "model": 1.9275837269915865,
+    "hold": 0.7147144325320465
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m3",
+    "item_id": "vs-m3-m3_caro_straight",
+    "bin": "50-100ms",
+    "model": 1.683307566926068,
+    "hold": 3.244989322736136
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m4",
+    "item_id": "vs-m4-m4_caro_straight",
+    "bin": "50-100ms",
+    "model": 1.782909951952648,
+    "hold": 0.21019135141537443
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m5",
+    "item_id": "vs-m5-m5_caro_straight",
+    "bin": "50-100ms",
+    "model": 2.68517075310908,
+    "hold": 2.3000998321866555
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m6",
+    "item_id": "vs-m6-m6_row_spoken",
+    "bin": "50-100ms",
+    "model": 1.370748923235117,
+    "hold": 1.652788133931233
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m7",
+    "item_id": "vs-m7-m7_row_spoken",
+    "bin": "50-100ms",
+    "model": 1.29835708980866,
+    "hold": 0.47826728222059633
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m8",
+    "item_id": "vs-m8-m8_row_spoken",
+    "bin": "50-100ms",
+    "model": 1.7784581907416772,
+    "hold": 1.6491917408985135
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m9",
+    "item_id": "vs-m9-m9_caro_straight",
+    "bin": "50-100ms",
+    "model": 2.180146593057821,
+    "hold": 0.8718800906704182
+   }
+  ],
+  "speech": {
+   "n": 37,
+   "gain": -0.51959279781795,
+   "lo": -1.0179591611175172,
+   "hi": -0.05579306037607002,
+   "rel": -0.21302544672480445,
+   "clear": false
+  },
+  "singing": {
+   "n": 20,
+   "gain": -0.812689101219353,
+   "lo": -1.2853269599526387,
+   "hi": -0.3504574177478896,
+   "rel": -0.5221231139017857,
+   "clear": false
+  }
+ },
+ "250": {
+  "rows": [
+   {
+    "domain": "speech",
+    "performer": "ls-1089",
+    "item_id": "ls-1089-1089-134686-0018",
+    "bin": "100-250ms",
+    "model": 1.6951046874335083,
+    "hold": 2.7134152411773704
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1188",
+    "item_id": "ls-1188-1188-133604-0002",
+    "bin": "100-250ms",
+    "model": 3.4990816588388545,
+    "hold": 5.514485931718618
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-121",
+    "item_id": "ls-121-121-123852-0000",
+    "bin": "100-250ms",
+    "model": 2.8692484224655126,
+    "hold": 2.444938157251202
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1221",
+    "item_id": "ls-1221-1221-135766-0001",
+    "bin": "100-250ms",
+    "model": 2.49189631246921,
+    "hold": 2.1501637300427765
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1284",
+    "item_id": "ls-1284-1284-1180-0019",
+    "bin": "100-250ms",
+    "model": 1.9997597887178098,
+    "hold": 2.0457874679059427
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1320",
+    "item_id": "ls-1320-1320-122612-0000",
+    "bin": "100-250ms",
+    "model": 2.0112507988224286,
+    "hold": 2.4519427215702243
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1995",
+    "item_id": "ls-1995-1995-1826-0026",
+    "bin": "100-250ms",
+    "model": 3.5502083560592657,
+    "hold": 2.66328548829644
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2094",
+    "item_id": "ls-2094-2094-142345-0000",
+    "bin": "100-250ms",
+    "model": 2.7486942105729875,
+    "hold": 3.5091316243949944
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2300",
+    "item_id": "ls-2300-2300-131720-0001",
+    "bin": "100-250ms",
+    "model": 3.5168523786429042,
+    "hold": 2.615708828480542
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-237",
+    "item_id": "ls-237-237-126133-0000",
+    "bin": "100-250ms",
+    "model": 2.1991117266721365,
+    "hold": 2.3678636996889226
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-260",
+    "item_id": "ls-260-260-123288-0005",
+    "bin": "100-250ms",
+    "model": 3.7286124413139046,
+    "hold": 3.2919499071788563
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2830",
+    "item_id": "ls-2830-2830-3979-0001",
+    "bin": "100-250ms",
+    "model": 3.5671245821724322,
+    "hold": 1.0471268433274623
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2961",
+    "item_id": "ls-2961-2961-960-0000",
+    "bin": "100-250ms",
+    "model": 2.8359300103644474,
+    "hold": 3.666487434990972
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3570",
+    "item_id": "ls-3570-3570-5694-0003",
+    "bin": "100-250ms",
+    "model": 2.1847379951451966,
+    "hold": 3.065731453306275
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3575",
+    "item_id": "ls-3575-3575-170457-0008",
+    "bin": "100-250ms",
+    "model": 2.7195838216304247,
+    "hold": 0.9969642060567275
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3729",
+    "item_id": "ls-3729-3729-6852-0003",
+    "bin": "100-250ms",
+    "model": 2.4200123649218264,
+    "hold": 3.381058316492739
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4077",
+    "item_id": "ls-4077-4077-13751-0003",
+    "bin": "100-250ms",
+    "model": 3.7239656594366783,
+    "hold": 6.1023597743487
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4507",
+    "item_id": "ls-4507-4507-16021-0010",
+    "bin": "100-250ms",
+    "model": 2.4198228296213555,
+    "hold": 2.0113270248649866
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4970",
+    "item_id": "ls-4970-4970-29093-0003",
+    "bin": "100-250ms",
+    "model": 4.049333654809351,
+    "hold": 2.9262240225202008
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4992",
+    "item_id": "ls-4992-4992-23283-0012",
+    "bin": "100-250ms",
+    "model": 3.5131356024206664,
+    "hold": 1.179407167789018
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5105",
+    "item_id": "ls-5105-5105-28233-0003",
+    "bin": "100-250ms",
+    "model": 2.293627074438393,
+    "hold": 4.992320242627451
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5142",
+    "item_id": "ls-5142-5142-36377-0008",
+    "bin": "100-250ms",
+    "model": 3.6630987315918637,
+    "hold": 3.626800655865713
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5639",
+    "item_id": "ls-5639-5639-40744-0000",
+    "bin": "100-250ms",
+    "model": 3.271834604149703,
+    "hold": 2.88358946982106
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5683",
+    "item_id": "ls-5683-5683-32865-0012",
+    "bin": "100-250ms",
+    "model": 4.99211185336305,
+    "hold": 3.8959238039789046
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-672",
+    "item_id": "ls-672-672-122797-0001",
+    "bin": "100-250ms",
+    "model": 2.0202148853517987,
+    "hold": 2.2932926449975093
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-6829",
+    "item_id": "ls-6829-6829-68771-0000",
+    "bin": "100-250ms",
+    "model": 2.913835043721221,
+    "hold": 2.999673286346985
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-6930",
+    "item_id": "ls-6930-6930-75918-0001",
+    "bin": "100-250ms",
+    "model": 2.794738525092775,
+    "hold": 2.3307994508186236
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7021",
+    "item_id": "ls-7021-7021-79730-0003",
+    "bin": "100-250ms",
+    "model": 2.2814570671501175,
+    "hold": 2.284991499952353
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7127",
+    "item_id": "ls-7127-7127-75946-0000",
+    "bin": "100-250ms",
+    "model": 2.7924391073744177,
+    "hold": 2.769989015971957
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7176",
+    "item_id": "ls-7176-7176-88083-0001",
+    "bin": "100-250ms",
+    "model": 4.307637714120374,
+    "hold": 2.192321887192887
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7729",
+    "item_id": "ls-7729-7729-102255-0003",
+    "bin": "100-250ms",
+    "model": 4.360268548953005,
+    "hold": 2.494602388064368
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8224",
+    "item_id": "ls-8224-8224-274381-0000",
+    "bin": "100-250ms",
+    "model": 2.6742624069048855,
+    "hold": 2.9309386047150117
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8230",
+    "item_id": "ls-8230-8230-279154-0001",
+    "bin": "100-250ms",
+    "model": 2.720144993374775,
+    "hold": 2.0163227574703946
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8455",
+    "item_id": "ls-8455-8455-210777-0001",
+    "bin": "100-250ms",
+    "model": 2.498870150488177,
+    "hold": 2.8750613188996437
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8463",
+    "item_id": "ls-8463-8463-287645-0002",
+    "bin": "100-250ms",
+    "model": 2.40722250089475,
+    "hold": 2.2493487949770485
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8555",
+    "item_id": "ls-8555-8555-284447-0006",
+    "bin": "100-250ms",
+    "model": 2.942152897591276,
+    "hold": 3.3401837546925557
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-908",
+    "item_id": "ls-908-908-157963-0000",
+    "bin": "100-250ms",
+    "model": 1.922163041893704,
+    "hold": 2.5757437101955727
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f1",
+    "item_id": "vs-f1-f1_row_spoken",
+    "bin": "100-250ms",
+    "model": 4.607300497616513,
+    "hold": 2.8201369657305415
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f2",
+    "item_id": "vs-f2-f2_row_spoken",
+    "bin": "100-250ms",
+    "model": 1.7630654106844905,
+    "hold": 2.2109684136234944
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f3",
+    "item_id": "vs-f3-f3_caro_straight",
+    "bin": "100-250ms",
+    "model": 2.989660140867128,
+    "hold": 1.536860561786331
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f4",
+    "item_id": "vs-f4-f4_caro_straight",
+    "bin": "100-250ms",
+    "model": 2.0741467176327353,
+    "hold": 3.4700131958276663
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f5",
+    "item_id": "vs-f5-f5_row_spoken",
+    "bin": "100-250ms",
+    "model": 4.017356676832928,
+    "hold": 1.3330383233786407
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f6",
+    "item_id": "vs-f6-f6_caro_straight",
+    "bin": "100-250ms",
+    "model": 5.046707791851824,
+    "hold": 3.454662269326936
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f7",
+    "item_id": "vs-f7-f7_caro_straight",
+    "bin": "100-250ms",
+    "model": 2.6322796369201646,
+    "hold": 1.5790417098774667
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f8",
+    "item_id": "vs-f8-f8_row_spoken",
+    "bin": "100-250ms",
+    "model": 2.3152173902061732,
+    "hold": 2.0977352334546415
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f9",
+    "item_id": "vs-f9-f9_row_spoken",
+    "bin": "100-250ms",
+    "model": 3.0253528001794354,
+    "hold": 2.3424759388731684
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m1",
+    "item_id": "vs-m1-m1_row_spoken",
+    "bin": "100-250ms",
+    "model": 2.0906660334532363,
+    "hold": 3.121503096774771
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m10",
+    "item_id": "vs-m10-m10_caro_straight",
+    "bin": "100-250ms",
+    "model": 1.831391997785769,
+    "hold": 0.6402353791832145
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m11",
+    "item_id": "vs-m11-m11_row_spoken",
+    "bin": "100-250ms",
+    "model": 2.156572744829145,
+    "hold": 2.2918765427300607
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m2",
+    "item_id": "vs-m2-m2_caro_straight",
+    "bin": "100-250ms",
+    "model": 2.640533999787214,
+    "hold": 0.6674765794044829
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m3",
+    "item_id": "vs-m3-m3_caro_straight",
+    "bin": "100-250ms",
+    "model": 1.674020279218612,
+    "hold": 3.774656599290604
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m4",
+    "item_id": "vs-m4-m4_caro_straight",
+    "bin": "100-250ms",
+    "model": 2.0660759715164145,
+    "hold": 0.417730713537778
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m5",
+    "item_id": "vs-m5-m5_caro_straight",
+    "bin": "100-250ms",
+    "model": 3.517004152791704,
+    "hold": 3.3686615502504114
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m6",
+    "item_id": "vs-m6-m6_row_spoken",
+    "bin": "100-250ms",
+    "model": 1.3956107658701773,
+    "hold": 1.5503027431409384
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m7",
+    "item_id": "vs-m7-m7_row_spoken",
+    "bin": "100-250ms",
+    "model": 1.308707971337987,
+    "hold": 0.4934362087479451
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m8",
+    "item_id": "vs-m8-m8_row_spoken",
+    "bin": "100-250ms",
+    "model": 2.163519416008442,
+    "hold": 4.517851723718636
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m9",
+    "item_id": "vs-m9-m9_caro_straight",
+    "bin": "100-250ms",
+    "model": 1.6851582274110668,
+    "hold": 1.0655561231384163
+   }
+  ],
+  "speech": {
+   "n": 37,
+   "gain": -0.10006173299984272,
+   "lo": -0.47506235375782396,
+   "hi": 0.283749615751436,
+   "rel": -0.03529438270198074,
+   "clear": false
+  },
+  "singing": {
+   "n": 20,
+   "gain": -0.41230643755025065,
+   "lo": -0.97592691007572,
+   "hi": 0.1850956916893784,
+   "rel": -0.19287286204103496,
+   "clear": false
+  }
+ },
+ "500": {
+  "rows": [
+   {
+    "domain": "speech",
+    "performer": "ls-1089",
+    "item_id": "ls-1089-1089-134686-0018",
+    "bin": "250-500ms",
+    "model": 1.9577228627141616,
+    "hold": 3.4616255015296455
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1188",
+    "item_id": "ls-1188-1188-133604-0002",
+    "bin": "250-500ms",
+    "model": 5.14730932238785,
+    "hold": 6.306984259547342
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-121",
+    "item_id": "ls-121-121-123852-0000",
+    "bin": "250-500ms",
+    "model": 3.9215481398738383,
+    "hold": 3.7346971120352714
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1221",
+    "item_id": "ls-1221-1221-135766-0001",
+    "bin": "250-500ms",
+    "model": 2.469599205126713,
+    "hold": 2.8378366765152907
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1284",
+    "item_id": "ls-1284-1284-1180-0019",
+    "bin": "250-500ms",
+    "model": 2.174187547637644,
+    "hold": 2.145233473595897
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1320",
+    "item_id": "ls-1320-1320-122612-0000",
+    "bin": "250-500ms",
+    "model": 2.473799150190594,
+    "hold": 2.329225835467563
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1995",
+    "item_id": "ls-1995-1995-1826-0026",
+    "bin": "250-500ms",
+    "model": 2.780916075491177,
+    "hold": 2.9691467337104562
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2094",
+    "item_id": "ls-2094-2094-142345-0000",
+    "bin": "250-500ms",
+    "model": 2.7083897301423856,
+    "hold": 3.9354097517858198
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2300",
+    "item_id": "ls-2300-2300-131720-0001",
+    "bin": "250-500ms",
+    "model": 3.224461681199805,
+    "hold": 2.884417599877212
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-237",
+    "item_id": "ls-237-237-126133-0000",
+    "bin": "250-500ms",
+    "model": 3.2411782425580795,
+    "hold": 2.5296668902580444
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-260",
+    "item_id": "ls-260-260-123288-0005",
+    "bin": "250-500ms",
+    "model": 1.780964002984855,
+    "hold": 4.648179658130756
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2830",
+    "item_id": "ls-2830-2830-3979-0001",
+    "bin": "250-500ms",
+    "model": 3.734567931984117,
+    "hold": 4.960809401565982
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2961",
+    "item_id": "ls-2961-2961-960-0000",
+    "bin": "250-500ms",
+    "model": 3.825540890639702,
+    "hold": 2.872571581936888
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3570",
+    "item_id": "ls-3570-3570-5694-0003",
+    "bin": "250-500ms",
+    "model": 3.8489882860048055,
+    "hold": 4.423572360324143
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3575",
+    "item_id": "ls-3575-3575-170457-0008",
+    "bin": "250-500ms",
+    "model": 3.845217809548069,
+    "hold": 1.09618037881123
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3729",
+    "item_id": "ls-3729-3729-6852-0003",
+    "bin": "250-500ms",
+    "model": 4.099765429300485,
+    "hold": 4.283228683014925
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4077",
+    "item_id": "ls-4077-4077-13751-0003",
+    "bin": "250-500ms",
+    "model": 3.108053515038388,
+    "hold": 4.127178127704457
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4507",
+    "item_id": "ls-4507-4507-16021-0010",
+    "bin": "250-500ms",
+    "model": 3.2627878370529744,
+    "hold": 2.0896931650671617
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4970",
+    "item_id": "ls-4970-4970-29093-0003",
+    "bin": "250-500ms",
+    "model": 3.544894715100148,
+    "hold": 6.546828098219626
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4992",
+    "item_id": "ls-4992-4992-23283-0012",
+    "bin": "250-500ms",
+    "model": 2.5707890064529737,
+    "hold": 6.719342646923224
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5105",
+    "item_id": "ls-5105-5105-28233-0003",
+    "bin": "250-500ms",
+    "model": 2.1776163019820536,
+    "hold": 4.149234805754889
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5142",
+    "item_id": "ls-5142-5142-36377-0008",
+    "bin": "250-500ms",
+    "model": 4.261016401003476,
+    "hold": 3.3712190661531087
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5639",
+    "item_id": "ls-5639-5639-40744-0000",
+    "bin": "250-500ms",
+    "model": 3.5444029641047208,
+    "hold": 2.4917158659188967
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5683",
+    "item_id": "ls-5683-5683-32865-0012",
+    "bin": "250-500ms",
+    "model": 6.35101232472122,
+    "hold": 4.6192083095909755
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-672",
+    "item_id": "ls-672-672-122797-0001",
+    "bin": "250-500ms",
+    "model": 2.002540018801847,
+    "hold": 2.225125033903707
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-6829",
+    "item_id": "ls-6829-6829-68771-0000",
+    "bin": "250-500ms",
+    "model": 2.25293204553862,
+    "hold": 3.1063290607054297
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-6930",
+    "item_id": "ls-6930-6930-75918-0001",
+    "bin": "250-500ms",
+    "model": 2.4180834818476735,
+    "hold": 2.8935196073587104
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7021",
+    "item_id": "ls-7021-7021-79730-0003",
+    "bin": "250-500ms",
+    "model": 4.847410854367259,
+    "hold": 4.650728718299074
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7127",
+    "item_id": "ls-7127-7127-75946-0000",
+    "bin": "250-500ms",
+    "model": 3.837370818419393,
+    "hold": 3.0435629489402727
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7176",
+    "item_id": "ls-7176-7176-88083-0001",
+    "bin": "250-500ms",
+    "model": 2.790256428194854,
+    "hold": 3.435164280661561
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7729",
+    "item_id": "ls-7729-7729-102255-0003",
+    "bin": "250-500ms",
+    "model": 2.783675102545019,
+    "hold": 3.710643992701069
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8224",
+    "item_id": "ls-8224-8224-274381-0000",
+    "bin": "250-500ms",
+    "model": 2.1215579971166285,
+    "hold": 2.371678759624791
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8230",
+    "item_id": "ls-8230-8230-279154-0001",
+    "bin": "250-500ms",
+    "model": 3.6461873417584365,
+    "hold": 2.3543935246649976
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8455",
+    "item_id": "ls-8455-8455-210777-0001",
+    "bin": "250-500ms",
+    "model": 3.111969865963922,
+    "hold": 3.097847751676176
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8463",
+    "item_id": "ls-8463-8463-287645-0002",
+    "bin": "250-500ms",
+    "model": 2.0395165369783244,
+    "hold": 2.306792431328191
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8555",
+    "item_id": "ls-8555-8555-284447-0006",
+    "bin": "250-500ms",
+    "model": 3.0753564185022824,
+    "hold": 2.6689462263595023
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-908",
+    "item_id": "ls-908-908-157963-0000",
+    "bin": "250-500ms",
+    "model": 2.4939955689688325,
+    "hold": 1.9267126007544193
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f1",
+    "item_id": "vs-f1-f1_row_spoken",
+    "bin": "250-500ms",
+    "model": 3.4733995199448833,
+    "hold": 3.605967083916772
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f2",
+    "item_id": "vs-f2-f2_row_spoken",
+    "bin": "250-500ms",
+    "model": 2.2334262499374398,
+    "hold": 2.6547108414348144
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f3",
+    "item_id": "vs-f3-f3_caro_straight",
+    "bin": "250-500ms",
+    "model": 2.5176222426900945,
+    "hold": 2.232230188466866
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f4",
+    "item_id": "vs-f4-f4_caro_straight",
+    "bin": "250-500ms",
+    "model": 3.0289624972160927,
+    "hold": 3.9525569416712276
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f5",
+    "item_id": "vs-f5-f5_row_spoken",
+    "bin": "250-500ms",
+    "model": 6.360607259277482,
+    "hold": 1.5491912882078782
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f6",
+    "item_id": "vs-f6-f6_caro_straight",
+    "bin": "250-500ms",
+    "model": 4.399366042703032,
+    "hold": 3.484854573876551
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f7",
+    "item_id": "vs-f7-f7_caro_straight",
+    "bin": "250-500ms",
+    "model": 4.857047561100727,
+    "hold": 2.6102109325415985
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f8",
+    "item_id": "vs-f8-f8_row_spoken",
+    "bin": "250-500ms",
+    "model": 2.6183835211872393,
+    "hold": 2.039415891587907
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f9",
+    "item_id": "vs-f9-f9_row_spoken",
+    "bin": "250-500ms",
+    "model": 3.9020149138154236,
+    "hold": 3.0390297988835266
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m1",
+    "item_id": "vs-m1-m1_row_spoken",
+    "bin": "250-500ms",
+    "model": 1.5387362782428744,
+    "hold": 2.978781907414874
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m10",
+    "item_id": "vs-m10-m10_caro_straight",
+    "bin": "250-500ms",
+    "model": 1.7887228804287725,
+    "hold": 0.8221278604311439
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m11",
+    "item_id": "vs-m11-m11_row_spoken",
+    "bin": "250-500ms",
+    "model": 4.09935533254844,
+    "hold": 2.4748152131862513
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m2",
+    "item_id": "vs-m2-m2_caro_straight",
+    "bin": "250-500ms",
+    "model": 2.406961695862931,
+    "hold": 0.7255618613531408
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m3",
+    "item_id": "vs-m3-m3_caro_straight",
+    "bin": "250-500ms",
+    "model": 1.9590418780240952,
+    "hold": 4.765425132530108
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m4",
+    "item_id": "vs-m4-m4_caro_straight",
+    "bin": "250-500ms",
+    "model": 2.4981255839994168,
+    "hold": 0.6582871152679869
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m5",
+    "item_id": "vs-m5-m5_caro_straight",
+    "bin": "250-500ms",
+    "model": 2.249779557356368,
+    "hold": 5.82099106521207
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m6",
+    "item_id": "vs-m6-m6_row_spoken",
+    "bin": "250-500ms",
+    "model": 3.056542536249617,
+    "hold": 1.742354633486188
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m7",
+    "item_id": "vs-m7-m7_row_spoken",
+    "bin": "250-500ms",
+    "model": 2.1670521366925195,
+    "hold": 1.5814635792435343
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m8",
+    "item_id": "vs-m8-m8_row_spoken",
+    "bin": "250-500ms",
+    "model": 4.64458241659975,
+    "hold": 3.3443681024564955
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m9",
+    "item_id": "vs-m9-m9_caro_straight",
+    "bin": "250-500ms",
+    "model": 3.8830187009325328,
+    "hold": 1.9010429825019743
+   }
+  ],
+  "speech": {
+   "n": 37,
+   "gain": 0.2661910558965779,
+   "lo": -0.14017037124217321,
+   "hi": 0.7008463084143622,
+   "rel": 0.07735398445607729,
+   "clear": false
+  },
+  "singing": {
+   "n": 20,
+   "gain": -0.5849680905569411,
+   "lo": -1.345704183553519,
+   "hi": 0.2166237852259362,
+   "rel": -0.22505962938819754,
+   "clear": false
+  }
+ },
+ "1000": {
+  "rows": [
+   {
+    "domain": "speech",
+    "performer": "ls-1089",
+    "item_id": "ls-1089-1089-134686-0018",
+    "bin": "500-1000ms",
+    "model": 3.011972649165648,
+    "hold": 3.847390624064272
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1188",
+    "item_id": "ls-1188-1188-133604-0002",
+    "bin": "500-1000ms",
+    "model": 5.485384955302971,
+    "hold": 6.05093264343303
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-121",
+    "item_id": "ls-121-121-123852-0000",
+    "bin": "500-1000ms",
+    "model": 3.9993486677672307,
+    "hold": 4.329835159095857
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1221",
+    "item_id": "ls-1221-1221-135766-0001",
+    "bin": "500-1000ms",
+    "model": 2.5906168593080343,
+    "hold": 2.520385917371621
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1284",
+    "item_id": "ls-1284-1284-1180-0019",
+    "bin": "500-1000ms",
+    "model": 2.3707108742344185,
+    "hold": 2.283403042087036
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1320",
+    "item_id": "ls-1320-1320-122612-0000",
+    "bin": "500-1000ms",
+    "model": 2.647561103000567,
+    "hold": 2.2366452637132017
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1995",
+    "item_id": "ls-1995-1995-1826-0026",
+    "bin": "500-1000ms",
+    "model": 2.648397234781869,
+    "hold": 2.499261666328633
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2094",
+    "item_id": "ls-2094-2094-142345-0000",
+    "bin": "500-1000ms",
+    "model": 4.320213576259813,
+    "hold": 5.099951127646664
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2300",
+    "item_id": "ls-2300-2300-131720-0001",
+    "bin": "500-1000ms",
+    "model": 2.639524714054314,
+    "hold": 2.736066991084251
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-237",
+    "item_id": "ls-237-237-126133-0000",
+    "bin": "500-1000ms",
+    "model": 3.279176460976852,
+    "hold": 2.5152457699981166
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-260",
+    "item_id": "ls-260-260-123288-0005",
+    "bin": "500-1000ms",
+    "model": 2.5624433762653416,
+    "hold": 4.966769054286561
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2830",
+    "item_id": "ls-2830-2830-3979-0001",
+    "bin": "500-1000ms",
+    "model": 2.775626269841618,
+    "hold": 3.6381488648524645
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2961",
+    "item_id": "ls-2961-2961-960-0000",
+    "bin": "500-1000ms",
+    "model": 2.2063426553084207,
+    "hold": 2.671640659789378
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3570",
+    "item_id": "ls-3570-3570-5694-0003",
+    "bin": "500-1000ms",
+    "model": 3.944210520817996,
+    "hold": 5.1617372631899014
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3575",
+    "item_id": "ls-3575-3575-170457-0008",
+    "bin": "500-1000ms",
+    "model": 3.086592524846137,
+    "hold": 4.378229063316101
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3729",
+    "item_id": "ls-3729-3729-6852-0003",
+    "bin": "500-1000ms",
+    "model": 5.003123499707427,
+    "hold": 5.542421901721001
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4077",
+    "item_id": "ls-4077-4077-13751-0003",
+    "bin": "500-1000ms",
+    "model": 3.286751174641878,
+    "hold": 5.465463549799964
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4507",
+    "item_id": "ls-4507-4507-16021-0010",
+    "bin": "500-1000ms",
+    "model": 2.579193724633137,
+    "hold": 2.6851491841420265
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4970",
+    "item_id": "ls-4970-4970-29093-0003",
+    "bin": "500-1000ms",
+    "model": 2.9209854880049226,
+    "hold": 7.591129972078793
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4992",
+    "item_id": "ls-4992-4992-23283-0012",
+    "bin": "500-1000ms",
+    "model": 2.8444729552174466,
+    "hold": 6.357013262361531
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5105",
+    "item_id": "ls-5105-5105-28233-0003",
+    "bin": "500-1000ms",
+    "model": 2.4795942535029845,
+    "hold": 3.895530050018549
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5142",
+    "item_id": "ls-5142-5142-36377-0008",
+    "bin": "500-1000ms",
+    "model": 3.174996776646052,
+    "hold": 4.31080655223563
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5639",
+    "item_id": "ls-5639-5639-40744-0000",
+    "bin": "500-1000ms",
+    "model": 3.888425588273177,
+    "hold": 2.657853978084312
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5683",
+    "item_id": "ls-5683-5683-32865-0012",
+    "bin": "500-1000ms",
+    "model": 6.615302213493778,
+    "hold": 4.518900304245378
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-672",
+    "item_id": "ls-672-672-122797-0001",
+    "bin": "500-1000ms",
+    "model": 2.5248196541928096,
+    "hold": 3.437443083935207
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-6829",
+    "item_id": "ls-6829-6829-68771-0000",
+    "bin": "500-1000ms",
+    "model": 2.3422749065865007,
+    "hold": 3.0008752471757014
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-6930",
+    "item_id": "ls-6930-6930-75918-0001",
+    "bin": "500-1000ms",
+    "model": 3.4945457166183314,
+    "hold": 3.311237321588599
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7021",
+    "item_id": "ls-7021-7021-79730-0003",
+    "bin": "500-1000ms",
+    "model": 3.817071621035701,
+    "hold": 3.401700902494348
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7127",
+    "item_id": "ls-7127-7127-75946-0000",
+    "bin": "500-1000ms",
+    "model": 3.7951262340899428,
+    "hold": 2.619996489493579
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7176",
+    "item_id": "ls-7176-7176-88083-0001",
+    "bin": "500-1000ms",
+    "model": 2.816688295528885,
+    "hold": 2.31011281846954
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7729",
+    "item_id": "ls-7729-7729-102255-0003",
+    "bin": "500-1000ms",
+    "model": 2.6726866950417842,
+    "hold": 4.741016773286954
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8224",
+    "item_id": "ls-8224-8224-274381-0000",
+    "bin": "500-1000ms",
+    "model": 3.511395696818771,
+    "hold": 2.8313796041552917
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8230",
+    "item_id": "ls-8230-8230-279154-0001",
+    "bin": "500-1000ms",
+    "model": 2.794950635254815,
+    "hold": 2.0474944927661163
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8455",
+    "item_id": "ls-8455-8455-210777-0001",
+    "bin": "500-1000ms",
+    "model": 2.7115112046962455,
+    "hold": 2.161930699439486
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8463",
+    "item_id": "ls-8463-8463-287645-0002",
+    "bin": "500-1000ms",
+    "model": 1.9942212401034534,
+    "hold": 2.314302859990283
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8555",
+    "item_id": "ls-8555-8555-284447-0006",
+    "bin": "500-1000ms",
+    "model": 3.2787096100730704,
+    "hold": 3.1810225415923306
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-908",
+    "item_id": "ls-908-908-157963-0000",
+    "bin": "500-1000ms",
+    "model": 2.3986705992190718,
+    "hold": 2.981445027730718
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f1",
+    "item_id": "vs-f1-f1_row_spoken",
+    "bin": "500-1000ms",
+    "model": 4.824775886243124,
+    "hold": 2.5239236630871535
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f2",
+    "item_id": "vs-f2-f2_row_spoken",
+    "bin": "500-1000ms",
+    "model": 2.336454391407392,
+    "hold": 2.555173232831211
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f3",
+    "item_id": "vs-f3-f3_caro_straight",
+    "bin": "500-1000ms",
+    "model": 2.526796826600668,
+    "hold": 2.422484962411198
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f4",
+    "item_id": "vs-f4-f4_caro_straight",
+    "bin": "500-1000ms",
+    "model": 2.833101006257581,
+    "hold": 4.543728620768365
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f5",
+    "item_id": "vs-f5-f5_row_spoken",
+    "bin": "500-1000ms",
+    "model": 4.513402490437655,
+    "hold": 2.644956204844891
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f6",
+    "item_id": "vs-f6-f6_caro_straight",
+    "bin": "500-1000ms",
+    "model": 3.9198869619383987,
+    "hold": 3.144111957196335
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f7",
+    "item_id": "vs-f7-f7_caro_straight",
+    "bin": "500-1000ms",
+    "model": 3.561559885253721,
+    "hold": 2.2466025659345927
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f8",
+    "item_id": "vs-f8-f8_row_spoken",
+    "bin": "500-1000ms",
+    "model": 3.6006047376894297,
+    "hold": 1.5256327289643226
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f9",
+    "item_id": "vs-f9-f9_row_spoken",
+    "bin": "500-1000ms",
+    "model": 2.9831612559121607,
+    "hold": 2.4388406696653053
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m1",
+    "item_id": "vs-m1-m1_row_spoken",
+    "bin": "500-1000ms",
+    "model": 3.075016125522948,
+    "hold": 2.80639607755599
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m10",
+    "item_id": "vs-m10-m10_caro_straight",
+    "bin": "500-1000ms",
+    "model": 1.891371835329897,
+    "hold": 1.2531058552467567
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m11",
+    "item_id": "vs-m11-m11_row_spoken",
+    "bin": "500-1000ms",
+    "model": 2.677091234888187,
+    "hold": 2.9129778468039023
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m2",
+    "item_id": "vs-m2-m2_caro_straight",
+    "bin": "500-1000ms",
+    "model": 2.4055946802309114,
+    "hold": 0.8876941281972958
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m3",
+    "item_id": "vs-m3-m3_caro_straight",
+    "bin": "500-1000ms",
+    "model": 2.4575248863071297,
+    "hold": 3.4599586434114356
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m4",
+    "item_id": "vs-m4-m4_caro_straight",
+    "bin": "500-1000ms",
+    "model": 2.467192160668179,
+    "hold": 0.8824557957264781
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m5",
+    "item_id": "vs-m5-m5_caro_straight",
+    "bin": "500-1000ms",
+    "model": 2.8765113315388557,
+    "hold": 7.2596073759348245
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m6",
+    "item_id": "vs-m6-m6_row_spoken",
+    "bin": "500-1000ms",
+    "model": 3.1527594076720185,
+    "hold": 1.6511999287993444
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m7",
+    "item_id": "vs-m7-m7_row_spoken",
+    "bin": "500-1000ms",
+    "model": 2.775103726288738,
+    "hold": 2.621622374997619
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m8",
+    "item_id": "vs-m8-m8_row_spoken",
+    "bin": "500-1000ms",
+    "model": 3.915100622008603,
+    "hold": 3.7044514292868462
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m9",
+    "item_id": "vs-m9-m9_caro_straight",
+    "bin": "500-1000ms",
+    "model": 2.85852597448605,
+    "hold": 3.302268776489557
+   }
+  ],
+  "speech": {
+   "n": 37,
+   "gain": 0.48070890545273,
+   "lo": 0.0871889181436675,
+   "hi": 0.9165505171470737,
+   "rel": 0.13049337125095975,
+   "clear": true
+  },
+  "singing": {
+   "n": 20,
+   "gain": -0.3432171294264112,
+   "lo": -0.9389725139754448,
+   "hi": 0.358283527116395,
+   "rel": -0.1252910074952397,
+   "clear": false
+  }
+ },
+ "2000": {
+  "rows": [
+   {
+    "domain": "speech",
+    "performer": "ls-1089",
+    "item_id": "ls-1089-1089-134686-0018",
+    "bin": "1000-2000ms",
+    "model": 2.5595922607484143,
+    "hold": 3.7150855499797406
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1188",
+    "item_id": "ls-1188-1188-133604-0002",
+    "bin": "1000-2000ms",
+    "model": 2.978961992437323,
+    "hold": 3.8981391604088103
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-121",
+    "item_id": "ls-121-121-123852-0000",
+    "bin": "1000-2000ms",
+    "model": 2.711798957324767,
+    "hold": 3.343990464084844
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1221",
+    "item_id": "ls-1221-1221-135766-0001",
+    "bin": "1000-2000ms",
+    "model": 3.0217069229654574,
+    "hold": 2.5541060574352437
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1284",
+    "item_id": "ls-1284-1284-1180-0019",
+    "bin": "1000-2000ms",
+    "model": 2.8171571372990534,
+    "hold": 3.5974092261211
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1320",
+    "item_id": "ls-1320-1320-122612-0000",
+    "bin": "1000-2000ms",
+    "model": 2.485984658512533,
+    "hold": 2.4126363055604916
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-1995",
+    "item_id": "ls-1995-1995-1826-0026",
+    "bin": "1000-2000ms",
+    "model": 3.1593135936732017,
+    "hold": 3.049882263594376
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2094",
+    "item_id": "ls-2094-2094-142345-0000",
+    "bin": "1000-2000ms",
+    "model": 3.072185325285423,
+    "hold": 3.2605803407778073
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2300",
+    "item_id": "ls-2300-2300-131720-0001",
+    "bin": "1000-2000ms",
+    "model": 2.9703630933583813,
+    "hold": 2.73052927467731
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-237",
+    "item_id": "ls-237-237-126133-0000",
+    "bin": "1000-2000ms",
+    "model": 2.479088508719029,
+    "hold": 2.5236915376891997
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-260",
+    "item_id": "ls-260-260-123288-0005",
+    "bin": "1000-2000ms",
+    "model": 4.021663607575538,
+    "hold": 2.627690041697049
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2830",
+    "item_id": "ls-2830-2830-3979-0001",
+    "bin": "1000-2000ms",
+    "model": 2.5409708307368124,
+    "hold": 3.44171052735521
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-2961",
+    "item_id": "ls-2961-2961-960-0000",
+    "bin": "1000-2000ms",
+    "model": 2.5957481829980993,
+    "hold": 2.866408670644175
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3570",
+    "item_id": "ls-3570-3570-5694-0003",
+    "bin": "1000-2000ms",
+    "model": 2.459900362033966,
+    "hold": 3.1397129473502443
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3575",
+    "item_id": "ls-3575-3575-170457-0008",
+    "bin": "1000-2000ms",
+    "model": 2.536559930720195,
+    "hold": 4.713485071110627
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-3729",
+    "item_id": "ls-3729-3729-6852-0003",
+    "bin": "1000-2000ms",
+    "model": 2.9477016650609174,
+    "hold": 3.084538548521897
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4077",
+    "item_id": "ls-4077-4077-13751-0003",
+    "bin": "1000-2000ms",
+    "model": 2.624261968093863,
+    "hold": 4.277036843757491
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4507",
+    "item_id": "ls-4507-4507-16021-0010",
+    "bin": "1000-2000ms",
+    "model": 2.6370952332162063,
+    "hold": 2.3082516929907193
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4970",
+    "item_id": "ls-4970-4970-29093-0003",
+    "bin": "1000-2000ms",
+    "model": 3.38546519055541,
+    "hold": 5.891535693033861
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-4992",
+    "item_id": "ls-4992-4992-23283-0012",
+    "bin": "1000-2000ms",
+    "model": 2.450348810084633,
+    "hold": 4.8095845788318305
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5105",
+    "item_id": "ls-5105-5105-28233-0003",
+    "bin": "1000-2000ms",
+    "model": 2.3466276079230775,
+    "hold": 4.0339364536322115
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5142",
+    "item_id": "ls-5142-5142-36377-0008",
+    "bin": "1000-2000ms",
+    "model": 3.032002124905189,
+    "hold": 3.6408075202367507
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5639",
+    "item_id": "ls-5639-5639-40744-0000",
+    "bin": "1000-2000ms",
+    "model": 3.6405225255517517,
+    "hold": 3.2379103354587913
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-5683",
+    "item_id": "ls-5683-5683-32865-0012",
+    "bin": "1000-2000ms",
+    "model": 3.3007841948959213,
+    "hold": 2.8566812553699172
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-672",
+    "item_id": "ls-672-672-122797-0001",
+    "bin": "1000-2000ms",
+    "model": 2.1352024781259473,
+    "hold": 2.6925610746746136
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-6829",
+    "item_id": "ls-6829-6829-68771-0000",
+    "bin": "1000-2000ms",
+    "model": 2.481054903417615,
+    "hold": 3.2995806278951068
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-6930",
+    "item_id": "ls-6930-6930-75918-0001",
+    "bin": "1000-2000ms",
+    "model": 3.166714160647461,
+    "hold": 3.209510114452395
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7021",
+    "item_id": "ls-7021-7021-79730-0003",
+    "bin": "1000-2000ms",
+    "model": 3.5132978022671257,
+    "hold": 2.98253255680955
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7127",
+    "item_id": "ls-7127-7127-75946-0000",
+    "bin": "1000-2000ms",
+    "model": 3.0887895936640595,
+    "hold": 3.476904097128949
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7176",
+    "item_id": "ls-7176-7176-88083-0001",
+    "bin": "1000-2000ms",
+    "model": 2.61978587610741,
+    "hold": 2.723275201859826
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-7729",
+    "item_id": "ls-7729-7729-102255-0003",
+    "bin": "1000-2000ms",
+    "model": 2.713799875351461,
+    "hold": 5.065845568568814
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8224",
+    "item_id": "ls-8224-8224-274381-0000",
+    "bin": "1000-2000ms",
+    "model": 2.287564739127511,
+    "hold": 2.432652309052057
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8230",
+    "item_id": "ls-8230-8230-279154-0001",
+    "bin": "1000-2000ms",
+    "model": 3.1187439687294893,
+    "hold": 2.8209276930939864
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8455",
+    "item_id": "ls-8455-8455-210777-0001",
+    "bin": "1000-2000ms",
+    "model": 2.417592750964695,
+    "hold": 2.565006885290811
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8463",
+    "item_id": "ls-8463-8463-287645-0002",
+    "bin": "1000-2000ms",
+    "model": 2.376020238415957,
+    "hold": 2.695287110078008
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-8555",
+    "item_id": "ls-8555-8555-284447-0006",
+    "bin": "1000-2000ms",
+    "model": 3.1051132898701015,
+    "hold": 3.1744626930343216
+   },
+   {
+    "domain": "speech",
+    "performer": "ls-908",
+    "item_id": "ls-908-908-157963-0000",
+    "bin": "1000-2000ms",
+    "model": 2.751141135050944,
+    "hold": 1.621515219714579
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f1",
+    "item_id": "vs-f1-f1_row_spoken",
+    "bin": "1000-2000ms",
+    "model": 5.201714006865164,
+    "hold": 3.20651668393163
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f2",
+    "item_id": "vs-f2-f2_row_spoken",
+    "bin": "1000-2000ms",
+    "model": 4.168396667805527,
+    "hold": 3.5039258319991795
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f3",
+    "item_id": "vs-f3-f3_caro_straight",
+    "bin": "1000-2000ms",
+    "model": 2.465157719620727,
+    "hold": 1.4565958990378216
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f4",
+    "item_id": "vs-f4-f4_caro_straight",
+    "bin": "1000-2000ms",
+    "model": 3.4319509601605467,
+    "hold": 3.777966971605224
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f5",
+    "item_id": "vs-f5-f5_row_spoken",
+    "bin": "1000-2000ms",
+    "model": 5.464924350668106,
+    "hold": 2.0515048876006645
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f6",
+    "item_id": "vs-f6-f6_caro_straight",
+    "bin": "1000-2000ms",
+    "model": 3.3676377356426723,
+    "hold": 2.634218025403482
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f7",
+    "item_id": "vs-f7-f7_caro_straight",
+    "bin": "1000-2000ms",
+    "model": 3.522674531489207,
+    "hold": 3.0921631440446244
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f8",
+    "item_id": "vs-f8-f8_row_spoken",
+    "bin": "1000-2000ms",
+    "model": 4.563562235762081,
+    "hold": 1.9151289834727971
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-f9",
+    "item_id": "vs-f9-f9_row_spoken",
+    "bin": "1000-2000ms",
+    "model": 4.929488780838378,
+    "hold": 3.944617521845179
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m1",
+    "item_id": "vs-m1-m1_row_spoken",
+    "bin": "1000-2000ms",
+    "model": 3.2356225828468332,
+    "hold": 2.5900117797291973
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m10",
+    "item_id": "vs-m10-m10_caro_straight",
+    "bin": "1000-2000ms",
+    "model": 2.022628477823846,
+    "hold": 1.979374111957326
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m11",
+    "item_id": "vs-m11-m11_row_spoken",
+    "bin": "1000-2000ms",
+    "model": 2.7104777662642263,
+    "hold": 2.3330165206552422
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m2",
+    "item_id": "vs-m2-m2_caro_straight",
+    "bin": "1000-2000ms",
+    "model": 2.565015967807099,
+    "hold": 2.3805818265984233
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m3",
+    "item_id": "vs-m3-m3_caro_straight",
+    "bin": "1000-2000ms",
+    "model": 2.6359674629570184,
+    "hold": 4.107722121438714
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m4",
+    "item_id": "vs-m4-m4_caro_straight",
+    "bin": "1000-2000ms",
+    "model": 2.7453917702027764,
+    "hold": 2.5983005638534484
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m5",
+    "item_id": "vs-m5-m5_caro_straight",
+    "bin": "1000-2000ms",
+    "model": 3.080234614113759,
+    "hold": 5.987968185852396
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m6",
+    "item_id": "vs-m6-m6_row_spoken",
+    "bin": "1000-2000ms",
+    "model": 2.618612087753287,
+    "hold": 2.3885558468721313
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m7",
+    "item_id": "vs-m7-m7_row_spoken",
+    "bin": "1000-2000ms",
+    "model": 2.654766404141294,
+    "hold": 2.8072251185729735
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m8",
+    "item_id": "vs-m8-m8_row_spoken",
+    "bin": "1000-2000ms",
+    "model": 5.848890131050014,
+    "hold": 2.2506771963931382
+   },
+   {
+    "domain": "singing",
+    "performer": "vs-m9",
+    "item_id": "vs-m9-m9_caro_straight",
+    "bin": "1000-2000ms",
+    "model": 3.710930065386082,
+    "hold": 3.525467183498386
+   }
+  ],
+  "speech": {
+   "n": 37,
+   "gain": 0.4385074598799399,
+   "lo": 0.15310115187020368,
+   "hi": 0.7437526098721519,
+   "rel": 0.13433841504513133,
+   "clear": true
+  },
+  "singing": {
+   "n": 20,
+   "gain": -0.6206252957418334,
+   "lo": -1.2674698425958384,
+   "hi": 0.025275371873468882,
+   "rel": -0.2120652600839831,
+   "clear": false
+  }
+ }
+}
